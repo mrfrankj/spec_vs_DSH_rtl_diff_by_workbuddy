@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>Spec 与 RTL 差异报告</title></head><body>
+<h1>Spec 与 RTL 差异报告</h1>
+<p>由确定性生成器从 spec_rtl_diff_model.json 投影生成，请勿手工编辑。</p>
+<h2>摘要</h2>
+<p>差异结论：<b>FAIL</b>；差异 1 条</p>
+<h2>13 份 RTL 代码逻辑与 Spec 描述对应明细</h2>
+<p>逐文件列出 RTL 代码逻辑、spec 权威描述与双出处；结论可由落盘文本逐字复算。</p>
+<h3>aia_csr_pkg.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>以 package 常量集中定义 Table 2.1/2.2/2.3 的全部 CSR 编号（机器/监督/管理/VS 及 RV32 高半别名）</td><td>Table 2.1 lists both the CSRs added for machine level (PAGE 19 (line 539))</td><td>package aia_csr_pkg; (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:12)</td><td>MATCH</td></tr>
+<tr><td>state-enable 位号常量：bit60=iselect/ireg state，bit59=其它 AIA state，bit58=IMSIC state</td><td>three bits of state-enable register mstateen0 control access (PAGE 25 (line 933))</td><td>STATEEN_SELECT = 60; (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:84)</td><td>MATCH</td></tr>
+<tr><td>RV32 高半 CSR（如 midelegh）用于访问对应 64 位寄存器的高 32 位</td><td>high-half CSRs listed in the table allow access to the upper 32 bits (PAGE 19 (line 542))</td><td>CSR_MIDELEGH = 12'h313 (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:27)</td><td>MATCH</td></tr>
+</table>
+<h3>aia_csr.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>miselect 作为间接窗口选择寄存器可写，覆盖 spec 要求的最小范围（无 IMSIC 6-bit 0..0x3F / 有 IMSIC 8-bit 0..0xFF）</td><td>miselect is a WARL register, and it must support a minimum range of values (PAGE 19 (line 547))</td><td>ID_MISELECT: miselect_q &lt;= wd[7:0] (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:1013)</td><td>MATCH</td></tr>
+<tr><td>siselect/sireg 宽度取当前 XLEN 而非 SXLEN：S 模式下按 SXLEN 截断读回数据</td><td>the widths of siselect and sireg are always the current XLEN rather than SXLEN (PAGE 22 (line 744))</td><td>cur_xlen64 = (SXLEN == 64) (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:349)</td><td>MATCH</td></tr>
+<tr><td>vsiselect/vsireg 宽度取当前 XLEN 而非 VSXLEN：虚拟机模式按 VSXLEN 截断</td><td>the widths of vsiselect and vsireg are always the current XLEN rather than VSXLEN (PAGE 22 (line 766))</td><td>cur_xlen64 = (VSXLEN == 64) (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:346)</td><td>MATCH</td></tr>
+<tr><td>VS/VU 模式直接访问 vsireg（以及 VU 访问 sireg）产生 virtual instruction exception</td><td>A virtual instruction exception is raised for attempts from VS-mode or VU-mode to directly access vsireg (PAGE 23 (line 891))</td><td>(is_VS || is_VU) &amp;&amp; (base_id == ID_VSIREG) (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:721)</td><td>MATCH</td></tr>
+<tr><td>VGEIN 必须是已实现的 guest interrupt file 编号且非零，才允许访问外部中断窗口/vstopei</td><td>the number of an implemented guest external interrupt, not zero (PAGE 24 (line 906))</td><td>vgein_valid = HAS_IMSIC &amp;&amp; (vgein_i != 6'd0) (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:360)</td><td>MATCH</td></tr>
+<tr><td>mstateen0 的 bit60/59/58 对低权限模式访问 AIA state 做 illegal 门禁</td><td>three bits of state-enable register mstateen0 control access (PAGE 25 (line 933))</td><td>m_gate_mask = BIT60 | BIT59 (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:670)</td><td>MATCH</td></tr>
+<tr><td>hstateen0 同样定义三 bit，仅约束 VS/VU 可访问的 state；m 位为 1 而 h 位为 0 时触发 virtual exception</td><td>the same three bits are defined also in hypervisor CSR hstateen0 (PAGE 26 (line 968))</td><td>h_gate_mask = BIT60 (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:684)</td><td>MATCH</td></tr>
+<tr><td>无 IMSIC 时 mstateen0 的 bit58 为只读零（写掩码不含 bit58）</td><td>If the hart does not have an IMSIC, bit 58 of mstateen0 is read-only zero (PAGE 25 (line 953))</td><td>MSTATEEN_WMASK = HAS_IMSIC ? (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:100)</td><td>MATCH</td></tr>
+<tr><td>iselect 落在保留区间（0x00–0x2F、0x40–0x6F）时访问 ireg 触发 illegal instruction exception</td><td>attempts to access mireg will typically raise an illegal instruction exception (PAGE 20 (line 648))</td><td>eff_sel9 &lt;= 9'h02F (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:787)</td><td>MATCH</td></tr>
+<tr><td>mtopi/stopi/vstopi 为只读（MRO/SRO/HRO），对它们的写触发 illegal</td><td>mtopi Machine top interrupt (PAGE 20 (line 598))</td><td>ro_write = csr_we &amp;&amp; csr_read_only(eff_id) (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:659)</td><td>MATCH</td></tr>
+</table>
+<h3>aia_imsic_file.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>为 *iselect/*ireg 的 0x70–0xFF 外部中断窗口提供 IMSIC 中断文件状态（eip/eie 等）</td><td>external interrupts (only with an IMSIC) (PAGE 19 (line 555))</td><td>module aia_imsic_file (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_imsic_file.sv:22)</td><td>MATCH</td></tr>
+<tr><td>间接选择值 0x80–0xBF 映射 eip、0xC0–0xFF 映射 eie 寄存器</td><td>external interrupts (only with an IMSIC) (PAGE 19 (line 555))</td><td>assign is_eip = (sel &gt;= 8'h80) (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_imsic_file.sv:78)</td><td>MATCH</td></tr>
+</table>
+<h3>aplic_pkg.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>sourcecfg.SM 源模式编码：0=Inactive,1=Detached,4=Edge1,5=Edge0,6=Level1,7=Level0（Table 4.2）</td><td>4 Edge1 Active, edge-sensitive; interrupt asserted on rising edge (PAGE 48 (line 1851))</td><td>SOURCE_MODE_EDGE1 = 3'd4 (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_pkg.sv:21)</td><td>MATCH</td></tr>
+</table>
+<h3>aplic_regctl.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>以 14 位偏移实现 spec Table 4.1 的寄存器地址译码（domaincfg=0x0000 等）</td><td>Table 4.1: The registers of the first 16 KiB (PAGE 45 (line 1732))</td><td>14'h0000: begin (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:155)</td><td>MATCH</td></tr>
+<tr><td>domaincfg 格式：bits31:24 只读 0x80、bit8 IE、bit2 DM、bit0 BE，复位可写位为 0</td><td>bits 31:24 read-only 0x80 (PAGE 46 (line 1767))</td><td>domaincfg &lt;= 32'h8000_0004 (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:133)</td><td>MATCH</td></tr>
+<tr><td>domaincfg.IE 是全局使能，仅 IE=1 时才发出/转发挂起且使能的中断</td><td>Bit IE (Interrupt Enable) is a global enable for all active interrupt sources (PAGE 47 (line 1776))</td><td>assign domaincfg_ie_o = domaincfg[8] (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:566)</td><td>MATCH</td></tr>
+<tr><td>sourcecfg 写掩码保留 bit10(D) 与 bits2:0(SM)，其余保留位读 0</td><td>The SM (Source Mode) field is WARL and controls whether the interrupt source is active (PAGE 48 (line 1834))</td><td>sourcecfg[src_num] &lt;= sram_wdata_i &amp; 32'h0000_0407 (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:169)</td><td>MATCH</td></tr>
+<tr><td>写 setipnum 的源号 i 置位该源 pending；非活动源号忽略</td><td>writing 32-bit value i to register setipnum (PAGE 52 (line 2024))</td><td>setipnum_write[source_num] = 1'b1 (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:323)</td><td>MATCH</td></tr>
+<tr><td>读 setie[k] 返回对应源使能位，非实现源（如 bit0）为 0</td><td>A read of a setie register returns the enable bits (PAGE 53 (line 2062))</td><td>sram_rdata_o &lt;= {ie[0][31:1], 1'b0} (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:447)</td><td>MATCH</td></tr>
+<tr><td>读 clrie[k] 恒返回 0</td><td>A read of a clrie register always returns zero (PAGE 54 (line 2082))</td><td>else if (addr_offset &gt;= 14'h1f00 &amp;&amp; addr_offset &lt;= 14'h1f7c) (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:231)</td><td>MATCH</td></tr>
+<tr><td>读 in_clrip[k] 应返回对应源的 rectified input（经源模式极性修正后的输入）</td><td>returns the rectified input values (Section 4.5.2 ) (PAGE 53 (line 2036))</td><td>sram_rdata_o &lt;= raw_input_i[reg_idx] (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430)</td><td>VALUE_DIFF</td></tr>
+<tr><td>写 genmsi 令 Busy 置 1，MSI 发出后清 0；Busy 为 bit12 只读</td><td>a write to genmsi causes Busy to become one (true) (PAGE 55 (line 2128))</td><td>if (genmsi_write_pulse &amp;&amp; !genmsi_busy) (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:145)</td><td>MATCH</td></tr>
+</table>
+<h3>aplic_intp.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>Edge1/Edge0 模式在 rectified input 跳变沿置位 pending</td><td>The pending bit is set to one by a low-to-high transition in the rectified input value (PAGE 58 (line 2225))</td><td>assign edge_detect[i] = (sourcecfg_sm_i[i] == 3'd4 (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_intp.sv:54)</td><td>MATCH</td></tr>
+<tr><td>MSI 模式下电平源：rectified input 为高时可由 setip/setipnum 置 pending，为低时清 pending</td><td>pending bit may also be set by a relevant write to a setip or setipnum register when the rectified input value is high (PAGE 58 (line 2241))</td><td>ip_next[i] = (level_detect[i] &amp;&amp; (edge_detect[i] || ip_set[i])) (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_intp.sv:87)</td><td>MATCH</td></tr>
+</table>
+<h3>aplic_sel.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>MSI 数据取自 target[i].EIID，零扩展到 32 位</td><td>The data for an outgoing MSI write is taken from the EIID field of target (PAGE 62 (line 2422))</td><td>msi_data = {20'h0, target_eiid_i[src_idx]} (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_sel.sv:104)</td><td>MATCH</td></tr>
+<tr><td>挂起且使能的源中按最低源号优先选中转发</td><td>Interrupt-pending and interrupt-enable bits. For an inactive source (PAGE 44 (line 1666))</td><td>selected_ip[i] = 1'b1 (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_sel.sv:74)</td><td>MATCH</td></tr>
+</table>
+<h3>aplic_domain.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>单个中断域集成源配置、pending/enable、target 三类每源组件（regctl+intp+sel）</td><td>An individual interrupt domain has the following components for each interrupt source (PAGE 44 (line 1660))</td><td>aplic_regctl #( (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_domain.sv:100)</td><td>MATCH</td></tr>
+</table>
+<h3>aplic_top.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>顶层地址按位译码区分 M 域与多个 S 域，符合 spec 多中断域结构</td><td>Although an APLIC with multiple interrupt domains may appear to duplicate the per-source state listed above (PAGE 44 (line 1676))</td><td>assign is_m_domain = (paddr[24] == 1'b0) (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_top.sv:92)</td><td>MATCH</td></tr>
+</table>
+<h3>msi_arbiter.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>多个中断域的 MSI 经仲裁合流到单一输出端口（M 域优先，按索引仲裁）</td><td>In MSI delivery mode , interrupts are forwarded by the APLIC as MSIs to harts (PAGE 47 (line 1783))</td><td>module msi_arbiter (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_arbiter.sv:6)</td><td>MATCH</td></tr>
+</table>
+<h3>msi_fifo.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>待发 MSI 以 FIFO 缓冲，按最小延迟发出</td><td>A pending extempore MSI should be sent by the APLIC with minimal delay (PAGE 55 (line 2135))</td><td>module msi_fifo (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_fifo.sv:6)</td><td>MATCH</td></tr>
+</table>
+<h3>msi_axi.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>MSI 通过 AXI4 写通道发出，32 位数据小端序</td><td>An MSI's 32-bit data is always written in little-endian byte order (PAGE 62 (line 2423))</td><td>module msi_axi (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_axi.sv:6)</td><td>MATCH</td></tr>
+</table>
+<h3>apb_to_sram.sv</h3>
+<table border="1"><tr><th>代码逻辑</th><th>Spec 描述（出处）</th><th>RTL 实现证据（出处）</th><th>结论</th></tr>
+<tr><td>控制区仅支持自然对齐的 32 位读写，非对齐访问报错</td><td>Only naturally aligned 32-bit simple reads and writes are supported (PAGE 30 (line 1123))</td><td>assign addr_aligned = (paddr[1:0] == 2'b00) (FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/apb_to_sram.sv:40)</td><td>MATCH</td></tr>
+</table>
+<h2>概念逐项对照（偏移/存在性）</h2>
+<table border="1"><tr><th>概念</th><th>结论</th><th>spec 值</th><th>RTL 值</th></tr>
+<tr><td>miselect 编号（Table 2.1）</td><td>MATCH</td><td>0x350</td><td>0x350</td></tr>
+<tr><td>mireg 编号（Table 2.1）</td><td>MATCH</td><td>0x351</td><td>0x351</td></tr>
+<tr><td>mie 编号（Table 2.1）</td><td>MATCH</td><td>0x304</td><td>0x304</td></tr>
+<tr><td>mip 编号（Table 2.1）</td><td>MATCH</td><td>0x344</td><td>0x344</td></tr>
+<tr><td>mtopei 编号（Table 2.1）</td><td>MATCH</td><td>0x35C</td><td>0x35C</td></tr>
+<tr><td>mtopi 编号（Table 2.1）</td><td>MATCH</td><td>0xFB0</td><td>0xFB0</td></tr>
+<tr><td>mideleg 编号（Table 2.1）</td><td>MATCH</td><td>0x303</td><td>0x303</td></tr>
+<tr><td>mvien 编号（Table 2.1）</td><td>MATCH</td><td>0x308</td><td>0x308</td></tr>
+<tr><td>mvip 编号（Table 2.1）</td><td>MATCH</td><td>0x309</td><td>0x309</td></tr>
+<tr><td>midelegh 编号（Table 2.1）</td><td>MATCH</td><td>0x313</td><td>0x313</td></tr>
+<tr><td>mieh 编号（Table 2.1）</td><td>MATCH</td><td>0x314</td><td>0x314</td></tr>
+<tr><td>mvienh 编号（Table 2.1）</td><td>MATCH</td><td>0x318</td><td>0x318</td></tr>
+<tr><td>mviph 编号（Table 2.1）</td><td>MATCH</td><td>0x319</td><td>0x319</td></tr>
+<tr><td>miph 编号（Table 2.1）</td><td>MATCH</td><td>0x354</td><td>0x354</td></tr>
+<tr><td>siselect 编号（Table 2.2）</td><td>MATCH</td><td>0x150</td><td>0x150</td></tr>
+<tr><td>sireg 编号（Table 2.2）</td><td>MATCH</td><td>0x151</td><td>0x151</td></tr>
+<tr><td>sie 编号（Table 2.2）</td><td>MATCH</td><td>0x104</td><td>0x104</td></tr>
+<tr><td>sip 编号（Table 2.2）</td><td>MATCH</td><td>0x144</td><td>0x144</td></tr>
+<tr><td>stopei 编号（Table 2.2）</td><td>MATCH</td><td>0x15C</td><td>0x15C</td></tr>
+<tr><td>stopi 编号（Table 2.2）</td><td>MATCH</td><td>0xDB0</td><td>0xDB0</td></tr>
+<tr><td>sieh 编号（Table 2.2）</td><td>MATCH</td><td>0x114</td><td>0x114</td></tr>
+<tr><td>siph 编号（Table 2.2）</td><td>MATCH</td><td>0x154</td><td>0x154</td></tr>
+<tr><td>hideleg 编号（Table 2.3）</td><td>MATCH</td><td>0x603</td><td>0x603</td></tr>
+<tr><td>hvien 编号（Table 2.3）</td><td>MATCH</td><td>0x608</td><td>0x608</td></tr>
+<tr><td>hvictl 编号（Table 2.3）</td><td>MATCH</td><td>0x609</td><td>0x609</td></tr>
+<tr><td>hvip 编号（Table 2.3）</td><td>MATCH</td><td>0x645</td><td>0x645</td></tr>
+<tr><td>hviprio1 编号（Table 2.3）</td><td>MATCH</td><td>0x646</td><td>0x646</td></tr>
+<tr><td>hviprio2 编号（Table 2.3）</td><td>MATCH</td><td>0x647</td><td>0x647</td></tr>
+<tr><td>vsiselect 编号（Table 2.3）</td><td>MATCH</td><td>0x250</td><td>0x250</td></tr>
+<tr><td>vsireg 编号（Table 2.3）</td><td>MATCH</td><td>0x251</td><td>0x251</td></tr>
+<tr><td>vsie 编号（Table 2.3）</td><td>MATCH</td><td>0x204</td><td>0x204</td></tr>
+<tr><td>vsip 编号（Table 2.3）</td><td>MATCH</td><td>0x244</td><td>0x244</td></tr>
+<tr><td>vstopei 编号（Table 2.3）</td><td>MATCH</td><td>0x25C</td><td>0x25C</td></tr>
+<tr><td>vstopi 编号（Table 2.3）</td><td>MATCH</td><td>0xEB0</td><td>0xEB0</td></tr>
+<tr><td>hidelegh 编号（Table 2.3）</td><td>MATCH</td><td>0x613</td><td>0x613</td></tr>
+<tr><td>hvienh 编号（Table 2.3）</td><td>MATCH</td><td>0x618</td><td>0x618</td></tr>
+<tr><td>hviph 编号（Table 2.3）</td><td>MATCH</td><td>0x655</td><td>0x655</td></tr>
+<tr><td>hviprio1h 编号（Table 2.3）</td><td>MATCH</td><td>0x656</td><td>0x656</td></tr>
+<tr><td>hviprio2h 编号（Table 2.3）</td><td>MATCH</td><td>0x657</td><td>0x657</td></tr>
+<tr><td>vsieh 编号（Table 2.3）</td><td>MATCH</td><td>0x214</td><td>0x214</td></tr>
+<tr><td>vsiph 编号（Table 2.3）</td><td>MATCH</td><td>0x254</td><td>0x254</td></tr>
+<tr><td>AIA select CSR state-enable 位</td><td>MATCH</td><td>60</td><td>60</td></tr>
+<tr><td>其它 AIA state-enable 位</td><td>MATCH</td><td>59</td><td>59</td></tr>
+<tr><td>IMSIC state-enable 位</td><td>MATCH</td><td>58</td><td>58</td></tr>
+</table><h2>差异清单</h2>
+<table border="1"><tr><th>概念</th><th>状态</th><th>级别</th><th>分类</th><th>说明</th></tr>
+<tr><td>读 in_clrip[k] 应返回对应源的 rectified input（经源模式极性修正后的输入）</td><td>VALUE_DIFF</td><td>error</td><td>规格要求</td><td>读 in_clrip[k] 应返回对应源的 rectified input（经源模式极性修正后的输入）：spec(PAGE 53 (line 2036)) 要求「returns the rectified input values (Section 4.5.2 )」；RTL(FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430) 实现「sram_rdata_o &lt;= raw_input_i[reg_idx]」；spec 4.5.7 明确 in_clrip 读返回 rectified input（第4.5.2节定义的极性修正值），且非实现源位为 0；RTL 却直接返回 aplic_intp 打包的 raw_input_i（未经 sourcecfg 极性修正的原始输入线 aplic_intp_src_i），与 spec 要求冲突，属 RTL 潜在 bug。</td></tr>
+</table></body></html>

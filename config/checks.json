@@ -1,0 +1,9 @@
+{
+  "checks": [
+    {"id": "MATCH", "kind": "match", "severity": "info", "description": "spec 与 RTL 在文本事实上一致"},
+    {"id": "VALUE_DIFF", "kind": "value_diff", "severity": "error", "description": "同一概念在 spec 与 RTL 中取值不一致（偏移/数量等）"},
+    {"id": "MISSING_IN_RTL", "kind": "missing_in_rtl", "severity": "error", "description": "spec 声明的概念/寄存器在 RTL 文本中未找到"},
+    {"id": "EXTRA_IN_RTL", "kind": "extra_in_rtl", "severity": "warning", "description": "RTL 中存在 spec 未声明的概念，归为尚未确认的推断"}
+  ],
+  "note": "差异类别词表：每个 concept 比对产生一个状态，落入上述四类之一；差异清单按类别分组。severity 是默认级别，assumption_key 命中的 VALUE_DIFF/MISSING_IN_RTL 会降级为 warning 并归为实现选择。调整只影响检测，不新增规格内容。"
+}

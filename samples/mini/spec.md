@@ -1,0 +1,458 @@
+=== PAGE 1 ===
+Chapter 2
+Control and Status Registers (CSRs)
+Added to Harts
+For each privilege level at which a RISC-V hart can take interrupt traps, the Advanced Interrupt
+Architecture adds CSRs for interrupt control and handling.
+2.1 Machine-level CSRs
+Table  2.1  lists both the CSRs added for machine level and existing machine-level CSRs whose size
+is changed by the Advanced Interrupt Architecture. Existing CSRs mie , mip , and mideleg are
+widended to 64 bits to support a total of 64 interrupt causes.
+For RV32, the high-half CSRs listed in the table allow access to the upper 32 bits of registers
+mideleg , mie , mvien , mvip , and mip . The Advanced Interrupt Architecture requires that these
+high-half CSRs exist for RV32, but the bits they access may all be merely read-only zeros.
+CSRs miselect and mireg provide a window for accessing multiple registers beyond the CSRs in
+Table  2.1 . The value of miselect determines which register is currently accessible through alias
+CSR mireg . miselect is a WARL register, and it must support a minimum range of values
+depending on the implemented features. When an IMSIC is not implemented, miselect must be
+able to hold at least any 6-bit value in the range 0 to 0x3F . When an IMSIC is implemented,
+miselect must be able to hold any 8-bit value in the range 0 to 0xFF . Values for miselect in the
+range 0 to 0xFF are currently assigned in subranges as follows:
+0x00 { 0x2F reserved
+0x30 { 0x3F major interrupt priorities
+0x40 { 0x6F reserved
+0x70 { 0xFF external interrupts (only with an IMSIC)
+miselect may also support values outside the range 0x00 { 0xFF , though no standard registers are
+currently allocated to values above 0xFF .
+9
+
+=== PAGE 2 ===
+10 RISC-V Advanced Interrupt Architecture V1.0
+Number
+Privilege
+Width
+Name
+Description
+Machine-Level Window to Indirectly Accessed Registers
+0x350
+MRW
+XLEN
+miselect
+Machine indirect register select
+0x351
+MRW
+XLEN
+mireg
+Machine indirect register alias
+Machine-Level Interrupts
+0x304
+MRW
+64
+mie
+Machine interrupt-enable bits
+0x344
+MRW
+64
+mip
+Machine interrupt-pending bits
+0x35C
+MRW
+MXLEN
+mtopei
+Machine top external interrupt (only with an
+IMSIC)
+0xFB0
+MRO
+MXLEN
+mtopi
+Machine top interrupt
+Delegated and Virtual Interrupts for Supervisor Level
+0x303
+MRW
+64
+mideleg
+Machine interrupt delegation
+0x308
+MRW
+64
+mvien
+Machine virtual interrupt enables
+0x309
+MRW
+64
+mvip
+Machine virtual interrupt-pending bits
+Machine-Level High-Half CSRs (RV32 only)
+0x313
+MRW
+32
+midelegh
+Upper 32 bits of of mideleg (only with S-mode)
+0x314
+MRW
+32
+mieh
+Upper 32 bits of mie
+0x318
+MRW
+32
+mvienh
+Upper 32 bits of mvien (only with S-mode)
+0x319
+MRW
+32
+mviph
+Upper 32 bits of mvip (only with S-mode)
+0x354
+MRW
+32
+miph
+Upper 32 bits of mip
+Table 2.1: Machine-level CSRs added or widened by the Advanced Interrupt Architecture.
+Values of miselect with the most-significant bit set (bit XLEN - 1 = 1) are designated for cus-
+tom use, presumably for accessing custom registers through mireg . If XLEN changes, the most-
+significant bit of miselect moves to the new position, retaining its value from before. An imple-
+mentation is not required to support any custom values for miselect .
+When miselect is a number in a reserved range (currently 0x00 { 0x2F , 0x40 { 0x6F , or a number
+above 0xFF not designated for custom use), attempts to access mireg will typically raise an illegal
+instruction exception.
+Normally, the range for external interrupts, 0x70 { 0xFF , is populated only when an IMSIC is im-
+plemented; else, attempts to access mireg when miselect is in this range also cause an illegal
+instruction exception. The contents of the external-interrupts region are documented in Chapter  3
+on the IMSIC.
+CSR mtopei also exists only when an IMSIC is implemented, so is documented in Chapter  3  along
+with the indirectly accessed IMSIC registers.
+CSR mtopi reports the highest-priority interrupt that is pending and enabled for machine level, as
+specified in Section  5.2.2 .
+When S-mode is implemented, CSRs mvien and mvip support interrupt filtering and virtual inter-
+rupts for supervisor level. These facilities are explained in Section  5.3 .
+
+=== PAGE 3 ===
+Chapter 2. CSRs Added to Harts 11
+If extension Smcsrind is also implemented, then when miselect has a value in the range 0x30 { 0x3F
+or 0x70 { 0xFF , attempts to access alias CSRs mireg2 through mireg6 raise an illegal instruction
+exception.
+2.2 Supervisor-level CSRs
+Table  2.2  lists the supervisor-level CSRs that are added and existing CSRs that are widened to
+64 bits, if the hart implements S-mode. The functions of these registers all match their machine-
+level counterparts.
+Number
+Privilege
+Width
+Name
+Description
+Supervisor-Level Window to Indirectly Accessed Registers
+0x150
+SRW
+XLEN
+siselect
+Supervisor indirect register select
+0x151
+SRW
+XLEN
+sireg
+Supervisor indirect register alias
+Supervisor-Level Interrupts
+0x104
+SRW
+64
+sie
+Supervisor interrupt-enable bits
+0x144
+SRW
+64
+sip
+Supervisor interrupt-pending bits
+0x15C
+SRW
+SXLEN
+stopei
+Supervisor top external interrupt (only
+with an IMSIC)
+0xDB0
+SRO
+SXLEN
+stopi
+Supervisor top interrupt
+Supervisor-Level High-Half CSRs (RV32 only)
+0x114
+SRW
+32
+sieh
+Upper 32 bits of sie
+0x154
+SRW
+32
+siph
+Upper 32 bits of sip
+Table 2.2: Supervisor-level CSRs added or widened by the Advanced Interrupt Architecture.
+The space of registers accessible through the siselect / sireg window is separate from but parallels
+that of machine level, being for supervisor-level interrupts instead of machine-level interrupts. The
+allocated values for siselect in the range 0 to 0xFF are once again these:
+0x00 { 0x2F reserved
+0x30 { 0x3F major interrupt priorities
+0x40 { 0x6F reserved
+0x70 { 0xFF external interrupts (only with an IMSIC)
+For maximum compatibility, it is recommended that siselect support at least a 9-bit range, 0 to
+0x1FF , regardless of whether an IMSIC exists.
+Because the VS CSR vsiselect (Section  2.3 ) always has at least 9 bits, and like other VS
+CSRs, vsiselect substitutes for siselect when executing in a virtual machine (VS-mode or
+VU-mode), implementing a smaller range for siselect allows software to discover it is not
+running in a virtual machine.
+Like miselect , values of siselect with the most-significant bit set (bit XLEN - 1 = 1) are des-
+ignated for custom use. If XLEN changes, the most-significant bit of siselect moves to the new
+
+=== PAGE 4 ===
+12 RISC-V Advanced Interrupt Architecture V1.0
+position, retaining its value from before. An implementation is not required to support any custom
+values for siselect .
+When siselect is a number in a reserved range (currently 0x00 { 0x2F , 0x40 { 0x6F , or a number
+above 0xFF not designated for custom use), or in the range 0x70 { 0xFF when there is no IMSIC,
+attempts to access sireg should preferably raise an illegal instruction exception (unless executing
+in a virtual machine, covered in the next section).
+Note that the widths of siselect and sireg are always the current XLEN rather than SXLEN.
+Hence, for example, if MXLEN = 64 and SXLEN = 32, then these registers are 64 bits when the
+current privilege mode is M (running RV64 code) but 32 bits when the privilege mode is S (RV32
+code).
+CSR stopei is described with the IMSIC in Chapter  3 .
+Register stopi reports the highest-priority interrupt that is pending and enabled for supervisor
+level, as specified in Section  5.4.2 .
+If extension Sscsrind is also implemented, then when siselect has a value in the range 0x30 { 0x3F
+or 0x70 { 0xFF , attempts to access alias CSRs sireg2 through sireg6 raise an illegal instruction
+exception (unless executing in a virtual machine, covered in the next section).
+2.3 Hypervisor and VS CSRs
+If a hart implements the Privileged Architecture's hypervisor extension, then the hypervisor and
+VS CSRs listed in Table  2.3  are also either added or widened to 64 bits.
+The new hypervisor CSRs in the table ( hvien , hvictl , hviprio1 , and hviprio2 ) augment hvip for
+injecting interrupts into VS level. The use of these registers is covered in Chapter  6  on interrupts
+for virtual machines.
+The new VS CSRs ( vsiselect , vsireg , vstopei , and vstopi ) all match supervisor CSRs, and sub-
+stitute for those supervisor CSRs when executing in a virtual machine (in VS-mode or VU-mode).
+CSR vsiselect is required to support at least a 9-bit range of 0 to 0x1FF , whether or not an
+IMSIC is implemented. As with siselect , values of vsiselect with the most-significant bit set
+(bit XLEN - 1 = 1) are designated for custom use. If XLEN changes, the most-significant bit of
+vsiselect moves to the new position, retaining its value from before.
+Like siselect and sireg , the widths of vsiselect and vsireg are always the current XLEN
+rather than VSXLEN. Hence, for example, if HSXLEN = 64 and VSXLEN = 32, then these
+registers are 64 bits when accessed by a hypervisor in HS-mode (running RV64 code) but 32 bits
+for a guest OS in VS-mode (RV32 code).
+
+=== PAGE 5 ===
+Chapter 2. CSRs Added to Harts 13
+Number
+Privilege
+Width
+Name
+Description
+Delegated and Virtual Interrupts, Interrupt Priorities, for VS Level
+0x603
+HRW
+64
+hideleg
+Hypervisor interrupt delegation
+0x608
+HRW
+64
+hvien
+Hypervisor virtual interrupt enables
+0x609
+HRW
+HSXLEN
+hvictl
+Hypervisor virtual interrupt control
+0x645
+HRW
+64
+hvip
+Hypervisor virtual interrupt-pending bits
+0x646
+HRW
+64
+hviprio1
+Hypervisor VS-level interrupt priorities
+0x647
+HRW
+64
+hviprio2
+Hypervisor VS-level interrupt priorities
+VS-Level Window to Indirectly Accessed Registers
+0x250
+HRW
+XLEN
+vsiselect
+Virtual supervisor indirect register select
+0x251
+HRW
+XLEN
+vsireg
+Virtual supervisor indirect register alias
+VS-Level Interrupts
+0x204
+HRW
+64
+vsie
+Virtual supervisor interrupt-enable bits
+0x244
+HRW
+64
+vsip
+Virtual supervisor interrupt-pending bits
+0x25C
+HRW
+VSXLEN
+vstopei
+Virtual supervisor top external interrupt (only
+with an IMSIC)
+0xEB0
+HRO
+VSXLEN
+vstopi
+Virtual supervisor top interrupt
+Hypervisor and VS-Level High-Half CSRs (RV32 only)
+0x613
+HRW
+32
+hidelegh
+Upper 32 bits of hideleg
+0x618
+HRW
+32
+hvienh
+Upper 32 bits of hvien
+0x655
+HRW
+32
+hviph
+Upper 32 bits of hvip
+0x656
+HRW
+32
+hviprio1h
+Upper 32 bits of hviprio1
+0x657
+HRW
+32
+hviprio2h
+Upper 32 bits of hviprio2
+0x214
+HRW
+32
+vsieh
+Upper 32 bits of vsie
+0x254
+HRW
+32
+vsiph
+Upper 32 bits of vsip
+Table 2.3: Hypervisor and VS CSRs added or widened by the Advanced Interrupt Architecture.
+(Parameter HSXLEN is just another name for SXLEN for hypervisor-extended S-mode).
+The space of registers selectable by vsiselect is more limited than for machine and supervisor
+levels:
+0x000 { 0x02F reserved
+0x030 { 0x03F inaccessible
+0x040 { 0x06F reserved
+0x070 { 0x0FF external interrupts (IMSIC only), or inaccessible
+0x100 { 0x1FF reserved
+For alias CSRs sireg and vsireg , the hypervisor extension's usual rules for when to raise a virtual
+instruction exception (based on whether an instruction is HS-qualified ) are not applicable. The rules
+given in this section for sireg and vsireg apply instead, unless overridden by the requirements of
+Section  2.5 , which take precedence over this section when extension Smstateen is also implemented.
+A virtual instruction exception is raised for attempts from VS-mode or VU-mode to directly access
+vsireg , or attempts from VU-mode to access sireg .
+
+=== PAGE 6 ===
+14 RISC-V Advanced Interrupt Architecture V1.0
+When vsiselect has a reserved value (including values above 0x1FF not designated for custom
+use), attempts from M-mode or HS-mode to access vsireg , or from VS-mode to access sireg
+(really vsireg ), should preferably raise an illegal instruction exception.
+When vsiselect has the number of an inaccessible register, attempts from M-mode or HS-mode
+to access vsireg raise an illegal instruction exception, and attempts from VS-mode to access sireg
+(really vsireg ) raise a virtual instruction exception.
+Requiring a range of 0 { 0x1FF for vsiselect , even though most or all of the space is reserved
+or inaccessible, permits a hypervisor to emulate indirectly accessed registers in the implemented
+range, including registers that may be standardized in the future at locations 0x100 { 0x1FF .
+The indirectly accessed registers for external interrupts (numbers 0x70 { 0xFF ) are accessible only
+when field VGEIN of hstatus is the number of an implemented guest external interrupt, not
+zero. If VGEIN is not the number of an implemented guest external interrupt (including the case
+when no IMSIC is implemented), then all indirect register numbers in the ranges 0x030 { 0x03F and
+0x070 { 0x0FF designate an inaccessible register at VS level.
+Along the same lines, when hstatus .VGEIN is not the number of an implemented guest external
+interrupt, attempts from M-mode or HS-mode to access CSR vstopei raise an illegal instruction
+exception, and attempts from VS-mode to access stopei raise a virtual instruction exception.
+If extension Sscsrind is also implemented, then when vsiselect has a value in the range 0x30 { 0x3F
+or 0x70 { 0xFF , attempts from M-mode or HS-mode to access alias CSRs vsireg2 through vsireg6
+raise an illegal instruction exception, and attempts from VS-mode to access sireg2 through sireg6
+raise a virtual instruction exception.
+2.4 Virtual instruction exceptions
+Following the default rules for the hypervisor extension, attempts from VS-mode to directly access
+a hypervisor or VS CSR other than vsireg , or from VU-mode to access any supervisor-level CSR
+(including hypervisor and VS CSRs) other than sireg or vsireg , usually raise not an illegal
+instruction exception but instead a virtual instruction exception. For details, see the RISC-V
+Privileged Architecture.
+Instructions that read/write CSR stopei or vstopei are considered to be HS-qualified unless all
+of following are true: the hart has an IMSIC, extension Smstateen is implemented, and bit 58 of
+mstateen0 is zero. (See the next section,  2.5 , about mstateen0 .)
+For sireg and vsireg , see both the previous section,  2.3 , and the next,  2.5 , for when a virtual
+instruction exception is required instead of an illegal instruction exception.
+
+=== PAGE 7 ===
+Chapter 2. CSRs Added to Harts 15
+2.5 Access control by the state-enable CSRs
+If extension Smstateen is implemented together with the Advanced Interrupt Architecture (AIA),
+three bits of state-enable register mstateen0 control access to AIA-added state from privilege modes
+less privileged than M-mode:
+bit 60 CSRs siselect , sireg , vsiselect , and vsireg
+bit 59 all other state added by the AIA and not controlled by bits 60 and 58
+bit 58 all IMSIC state, including CSRs stopei and vstopei
+If one of these bits is zero in mstateen0 , an attempt to access the corresponding state from a
+privilege mode less privileged than M-mode results in an illegal instruction trap. As always, the
+state-enable CSRs do not affect the accessibility of any state when in M-mode, only in less privileged
+modes. For more explanation, see the documentation for extension Smstateen.
+Bit 59 controls access to AIA CSRs siph , sieh , stopi , hidelegh , hvien / hvienh , hviph ,
+hvictl , hviprio1 / hviprio1h , hviprio2 / hviprio2h , vsiph , vsieh , and vstopi , as well as to
+the supervisor-level interrupt priorities accessed through siselect + sireg (the iprio array of
+Section  5.4.1 ).
+Bit 58 is implemented in mstateen0 only if the hart has an IMSIC. If the hypervisor extension is
+also implemented, this bit does not affect the behavior or accessibility of hypervisor CSRs hgeip
+and hgeie , or field VGEIN of hstatus . In particular, guest external interrupts from an IMSIC
+continue to be visible to HS-mode in hgeip even when bit 58 of mstateen0 is zero.
+An earlier, pre-ratification draft of Smstateen said that when bit 58 of mstateen0 is zero, reg-
+isters hgeip and hgeie and field VGEIN of hstatus are all read-only zeros. That effect is no
+longer correct.
+If the hart does not have an IMSIC, bit 58 of mstateen0 is read-only zero, but Smstateen has no
+effect on attempts to access the nonexistent IMSIC state.
+This means in particular that, when the hart does not have an IMSIC, the following raise a
+virtual instruction exception as described in Section  2.3 , not an illegal instruction exception,
+despite that bit 58 of mstateen0 is zero:
+ffl attempts from VS-mode to access sireg (really vsireg ) while vsiselect has a value in
+the range 0x70 { 0xFF ; and
+ffl attempts from VS-mode to access stopei (really vstopei ).
+If bit 60 of mstateen0 is one, then regardless of any other mstateen bits (including bits 58 and 59
+of mstateen0 ), a virtual instruction exception is raised as described in Section  2.3  for all attempts
+from VS-mode or VU-mode to directly access vsireg , and for all attempts from VU-mode to access
+sireg . This behavior is overridden only when bit 60 of mstateen0 is zero.
+
+=== PAGE 8 ===
+16 RISC-V Advanced Interrupt Architecture V1.0
+If the hypervisor extension is implemented, the same three bits are defined also in hypervisor
+CSR hstateen0 but concern only the state potentially accessible to a virtual machine executing in
+privilege modes VS and VU:
+bit 60 CSRs siselect and sireg (really vsiselect and vsireg )
+bit 59 CSRs siph and sieh (RV32 only) and stopi (really vsiph , vsieh , and vstopi )
+bit 58 all state of IMSIC guest interrupt files, including CSR stopei (really vstopei )
+If one of these bits is zero in hstateen0 , and the same bit is one in mstateen0 , then an attempt
+to access the corresponding state from VS or VU-mode raises a virtual instruction exception.
+(But note that, for high-half CSRs siph and sieh , this applies only when XLEN = 32. When
+XLEN > 32, an attempt to access siph or sieh raises an illegal instruction exception as usual, not
+a virtual instruction exception.)
+If bit 60 is one in mstateen0 but is zero in hstateen0 , then all attempts from VS or VU-mode to
+access siselect or sireg raise a virtual instruction exception, not an illegal instruction exception,
+regardless of the value of vsiselect or any other mstateen bits.
+Bit 58 is implemented in hstateen0 only if the hart has an IMSIC. Furthermore, even with an
+IMSIC, bit 58 may (or may not) be read-only zero in hstateen0 if the IMSIC has no guest interrupt
+files for guest external interrupts (Chapter  3 ). When this bit is zero (whether read-only zero or
+set to zero), a virtual machine is prevented from accessing the hart's IMSIC the same as when
+hstatus .VGEIN = 0.
+Extension Ssstateen is defined as the supervisor-level view of Smstateen. Therefore, the combina-
+tion of Ssaia and Ssstateen incorporates the bits defined above for hstateen0 but not those for
+mstateen0 , since machine-level CSRs are not visible to supervisor level.

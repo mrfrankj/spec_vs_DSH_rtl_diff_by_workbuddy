@@ -1,0 +1,86 @@
+{
+  "runtime": {
+    "python_min": "3.6",
+    "dependencies": "python3-stdlib-only",
+    "open_outputs": true,
+    "open_output_files": ["SPEC_RTL_DIFF_REPORT.html", "SPEC_RTL_DIFF_REPORT.md"],
+    "note": "CentOS 8.5 仅自带 python3；无需 pip install、pdftotext、pypdf 或任何外部工具。所有输入（spec 文档、RTL 代码）只读，不修改任何源文件。spec 支持 PDF/DOCX/HTML/Markdown/txt，由 stdlib 阅读器抽取文本。运行结束自动打开 output 下 spec 与 RTL 差异报告（html 与 md，均为 UTF-8+BOM、无乱码）；改清单只改 open_output_files，自动化用 --no-open 抑制；无图形查看器不影响退出码。"
+  },
+  "llm": {
+    "provider": "qwen",
+    "model": "qwen3.8-max",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_key_env": "DASHSCOPE_API_KEY",
+    "model_env": "QWEN_MODEL",
+    "base_url_env": "LLM_BASE_URL",
+    "api_protocol": "openai-chat-completions",
+    "max_rounds": 14,
+    "timeout_seconds": 120,
+    "temperature": 0.6,
+    "thinking": true,
+    "thinking_param": "thinking",
+    "thinking_enabled_value": {"type": "enabled"},
+    "thinking_disabled_value": {"type": "disabled"},
+    "log_full_interaction": true,
+    "thinking_note": "thinking=true 时请求携带 thinking:{type:enabled}（字段由 thinking_param 指定、取值由 thinking_enabled_value 指定），启用模型原生深度思考；响应中的 reasoning_content 会完整记录到 stdout / LLM_INTERACTION_LOG.md / AGENT_TRACE.md / manifest。",
+    "switch_note": "默认 Qwen3.8-Max（DashScope OpenAI 兼容端点）。切换 LLM 只改 model/base_url/api_key_env（或设 QWEN_MODEL/LLM_BASE_URL、用 --model/--base-url/--api-key-env），代码零改动。thinking_param 是思考字段名，thinking_enabled_value / thinking_disabled_value 是对应开关值：若目标 LLM 需 enable_thinking:true，把 thinking_param 设为 enable_thinking、两个 value 设为 true/false 即可；thinking_param 设为 \"\" 可省略思考字段；log_full_interaction=false 可让日志只记摘要（自检含此断言）。"
+  },
+  "inputs": {
+    "spec": "spec/riscv-interrupts.pdf",
+    "rtl": "rtl",
+    "companion_dir": "rtl",
+    "default_spec": "spec/riscv-interrupts.pdf",
+    "default_rtl": "rtl",
+    "default_companion_dir": "rtl",
+    "rtl_extensions": [".sv", ".svh", ".v", ".vh", ".verilog", ".vhd", ".vhdl"],
+    "companion_patterns": ["*.txt", "*.mk", "*.f", "*.csv", "*.json"],
+    "require_spec": true,
+    "require_rtl": true,
+    "require_companion": false,
+    "note": "主输入 = spec 文档（PDF/DOCX/MD/txt，使用者指定）+ RTL 代码（目录/文件，使用者指定，示例 ./rtl/*.sv）。路径均为相对本工程根目录（与需求 md 同级）的相对路径，随工程所在位置自动解析，Windows/CentOS 一致；全部可用 --spec/--rtl/--companion-dir 覆盖。"
+  },
+  "paths": {
+    "output_dir_name": "output",
+    "concepts_config": "concepts.json",
+    "checks_config": "checks.json",
+    "logic_rules_config": "logic_rules.json",
+    "server_project_root": "",
+    "server_project_root_env": "AGENT_PROJECT_ROOT",
+    "server_project_root_note": "CentOS 上 Agent 工程根路径，可配置，仅用于 manifest 记录与 --project-root 语义一致；留空时自动取本工程实际所在目录（运行时自动适配项目路径）。"
+  },
+  "model": {
+    "schema_id": "spec_rtl_diff_v1",
+    "source_label": "spec 文档（权威基准）+ RTL 代码（比对对象）",
+    "note": "统一差异模型：以 IC 验证视角深入解析 spec(PDF) 与 RTL 代码逻辑，按 concept 从 spec 抽取事实（含页码出处）、从 RTL 抽取事实（含文件/行号出处），逐项比对得到 MATCH / VALUE_DIFF / MISSING_IN_RTL / EXTRA_IN_RTL；并按 logic_rules.json 逐文件把 RTL 代码逻辑锚定到 spec 权威描述句，expect=violates 者按规格要求计为 RTL 潜在 bug。不改写 spec、不修改 RTL。"
+  },
+  "generators": {
+    "formats": ["json", "schema", "results", "diff", "md", "html"],
+    "deterministic": true,
+    "single_source": "spec_rtl_diff_model.json",
+    "outputs": {
+      "json": "spec_rtl_diff_model.json",
+      "schema": "spec_rtl_diff_schema.json",
+      "results": "DIFF_RESULTS.md",
+      "diff": "DIFFERENCES.md",
+      "md": "SPEC_RTL_DIFF_REPORT.md",
+      "html": "SPEC_RTL_DIFF_REPORT.html"
+    },
+    "note": "所有格式由同一份 spec_rtl_diff_model.json 经确定性模板生成器产出，禁止各文件分别由 AI 编写；相同输入字节级幂等。JSON Schema 亦由确定性生成器从模型派生。"
+  },
+  "classification": {
+    "spec_requirement": "规格要求",
+    "implementation_choice": "实现选择",
+    "unconfirmed_inference": "尚未确认的推断"
+  },
+  "rules": {
+    "min_evidence_chars": 2,
+    "require_spec_ref": true,
+    "require_rtl_ref": true,
+    "flag_value_diff": true,
+    "flag_missing_in_rtl": true,
+    "flag_extra_in_rtl": true,
+    "treat_assumption_covered_as_warning": true,
+    "numeric_tolerance": 0,
+    "note": "规则只标注差异与出处，不改写 spec、不修改 RTL、不补确定行为；偏移/存在性词表集中在 concepts.json / checks.json，RTL 代码逻辑与 spec 描述的逐项对应集中在 logic_rules.json（逐文件列出各 RTL 的代码逻辑及与 spec 的对应/差异），调整只影响检测。"
+  }
+}

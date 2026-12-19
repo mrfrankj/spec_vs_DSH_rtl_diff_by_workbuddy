@@ -1,0 +1,2953 @@
+{
+  "schema_id": "spec_rtl_diff_v1",
+  "source": {
+    "spec": "D:\\rigoron\\Agent_projects\\spec_vs_DSH_rtl_diff_by_workbuddy\\spec\\riscv-interrupts.pdf",
+    "spec_backend": "stdlib.pdfminilite",
+    "spec_pages": 104,
+    "spec_sections": 0,
+    "rtl": "D:\\rigoron\\Agent_projects\\spec_vs_DSH_rtl_diff_by_workbuddy\\rtl",
+    "rtl_files": [
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_imsic_file.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/apb_to_sram.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_domain.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_intp.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_pkg.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_sel.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_top.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_arbiter.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_axi.sv",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_fifo.sv"
+    ],
+    "rtl_file_count": 13,
+    "companion_dir": "D:\\rigoron\\Agent_projects\\spec_vs_DSH_rtl_diff_by_workbuddy\\rtl",
+    "companion_files": [
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/ASSUMPTIONS.txt",
+      "D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/rtl.f"
+    ],
+    "assumption_keys": [
+      "BUS",
+      "DELIVERY_MODE",
+      "EIID_BITS",
+      "ENDIANNESS",
+      "GUEST_INDEX_BITS",
+      "HART_INDEX_BITS",
+      "HHXS",
+      "HHXW",
+      "LHXS",
+      "LHXW",
+      "MSIADDRCFG_LOCK_AT_RESET",
+      "MSI_PORT",
+      "M_DOMAIN_BASE",
+      "SOURCES",
+      "S_DOMAINS",
+      "S_DOMAIN_BASE",
+      "S_DOMAIN_CHILDREN",
+      "S_DOMAIN_STRIDE"
+    ],
+    "sha256": {
+      "spec": "9b9fa0d4c9ec45eaae02ef9af2680125b937dfe0b91891497c69421ce52fdbc5",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv": "b8f398f3f1f0a79caa2810e5f98131577a072cae175a4b369df81a5149abb3cb",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv": "b92f22b656f9b759a9e74e1c4b446bc51ea9d39900b77a630be4e921fa94edc9",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_imsic_file.sv": "c608e7680b9cbbb4547eba3afa5531c53a39154d59ddfba576aec5016e6c7e55",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/apb_to_sram.sv": "bb8b3f14dff83965e6754d5d65a79c60eb8d3b5679fe87e28a7cc284003484fb",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_domain.sv": "82204f04c209edd6c42e2ff2132c92bc5be0b914244c423af9d0d7442e3d8ba8",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_intp.sv": "e6d3f4498d781b05ce678ee04e428871b0f21946c355452ff7d7ba7076af7e17",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_pkg.sv": "0ef8081a4582784c3008e73c7b0c6a03d74fbffa0f8a2bd24ea28df581b49daa",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv": "ffd5f9f960997634875a0c2c218c9a9e0088d055ad0bae65a415198281372476",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_sel.sv": "dd1e281fc513c38749cdfa44b37c9301d8bd7a726b7d9c3f23358a05c5b38a28",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_top.sv": "0e4c21a01a1c29961ce7ff5f2ddd840799832baeeeea3a5b823383779d59aaf7",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_arbiter.sv": "4ac96c23ba39cbf5478c588c1a351c40c711fb7504d1b66352ae04c8cc3e166d",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_axi.sv": "ed7af12fb97ed9f425be1be4ac43520a30e9358782ee88c5860a7f43f2895dda",
+      "rtl:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_fifo.sv": "4b1fb341452821a56a7f104aff7088c0e69b28438083f49bac53ea40fceb5003",
+      "companion:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/ASSUMPTIONS.txt": "ef2875918ed57e0ab4cf384588ebe40b1f468b14b5ee6dad29f5fd2ba3cd4eab",
+      "companion:D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/rtl.f": "d097372b00265e6ff3da2250a1cc33d2e0936d4a1a6a7d2fe497870b5356cde8"
+    }
+  },
+  "logic_correspondence": [
+    {
+      "id": "LOGIC_PKG_CSR_TABLE",
+      "file": "aia_csr_pkg.sv",
+      "module": "aia_csr_pkg",
+      "logic": "以 package 常量集中定义 Table 2.1/2.2/2.3 的全部 CSR 编号（机器/监督/管理/VS 及 RV32 高半别名）",
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "spec": {
+        "value": "Table 2.1 lists both the CSRs added for machine level",
+        "verbatim": "Architecture adds CSRs for interrupt control and handling. 2.1 Machine-level CSRs Table 2.1 lists both the CSRs added for machine level and existing machine-level CSRs whose size is changed by the Advanced Interrupt Architecture. Existing CSRs mie , mip , and mideleg are",
+        "ref": "PAGE 19 (line 539)",
+        "line": 539
+      },
+      "rtl": {
+        "value": "package aia_csr_pkg;",
+        "verbatim": "// ============================================================================ package aia_csr_pkg; // --------------------------------------------------------------------------",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:12",
+        "line": 1261
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 第2章以三张表列出 AIA 新增/扩展的 CSR；RTL 用包常量逐项落地这些编号，逐项数值由 concepts.json 的 CSR_ADDR_* 规则验证。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_PKG_STATEEN_BITS",
+      "file": "aia_csr_pkg.sv",
+      "module": "aia_csr_pkg",
+      "logic": "state-enable 位号常量：bit60=iselect/ireg state，bit59=其它 AIA state，bit58=IMSIC state",
+      "spec_section": "AIA 2.5",
+      "spec": {
+        "value": "three bits of state-enable register mstateen0 control access",
+        "verbatim": "If extension Smstateen is implemented together with the Advanced Interrupt Architecture (AIA), three bits of state-enable register mstateen0 control access to AIA-added state from privilege modes less privileged than M-mode:",
+        "ref": "PAGE 25 (line 933)",
+        "line": 933
+      },
+      "rtl": {
+        "value": "STATEEN_SELECT = 60;",
+        "verbatim": "// -------------------------------------------------------------------------- localparam int unsigned STATEEN_SELECT = 60; // siselect,sireg,vsiselect,vsireg localparam int unsigned STATEEN_OTHER = 59; // all other AIA state not in 60/58",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:84",
+        "line": 1333
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 2.5 定义 mstateen0/hstateen0 的 bit 60/59/58 三类控制范围；RTL 三个 localparam 常量与之一致（位号由 STATEEN_BIT_* 规则逐项验证）。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_PKG_HIGH_HALF",
+      "file": "aia_csr_pkg.sv",
+      "module": "aia_csr_pkg",
+      "logic": "RV32 高半 CSR（如 midelegh）用于访问对应 64 位寄存器的高 32 位",
+      "spec_section": "AIA 2.1 / Table 2.1",
+      "spec": {
+        "value": "high-half CSRs listed in the table allow access to the upper 32 bits",
+        "verbatim": "widended to 64 bits to support a total of 64 interrupt causes. For RV32, the high-half CSRs listed in the table allow access to the upper 32 bits of registers mideleg , mie , mvien , mvip , and mip . The Advanced Interrupt Architecture requires that these",
+        "ref": "PAGE 19 (line 542)",
+        "line": 542
+      },
+      "rtl": {
+        "value": "CSR_MIDELEGH = 12'h313",
+        "verbatim": "localparam logic [11:0] CSR_MVIP = 12'h309; // MRW 64 (S-mode only) localparam logic [11:0] CSR_MIDELEGH = 12'h313; // MRW 32 (RV32, S-mode only) localparam logic [11:0] CSR_MIEH = 12'h314; // MRW 32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:27",
+        "line": 1276
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "linked",
+      "detail": "spec 要求 RV32 下这些高半 CSR 必须存在（位可以为只读零）；RTL 定义了完整高半编号并在 aia_csr.sv 读写高 32 位。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_CSR_MISELECT_WARL",
+      "file": "aia_csr.sv",
+      "module": "aia_csr",
+      "logic": "miselect 作为间接窗口选择寄存器可写，覆盖 spec 要求的最小范围（无 IMSIC 6-bit 0..0x3F / 有 IMSIC 8-bit 0..0xFF）",
+      "spec_section": "AIA 2.1",
+      "spec": {
+        "value": "miselect is a WARL register, and it must support a minimum range of values",
+        "verbatim": "Table 2.1 . The value of miselect determines which register is currently accessible through alias CSR mireg . miselect is a WARL register, and it must support a minimum range of values depending on the implemented features. When an IMSIC is not implemented, miselect must be",
+        "ref": "PAGE 19 (line 547)",
+        "line": 547
+      },
+      "rtl": {
+        "value": "ID_MISELECT: miselect_q <= wd[7:0]",
+        "verbatim": "mip_sw_q <= (mip_sw_q | (hw_set_i & MIP_SW_MASK)) & MIP_SW_MASK; if (wr_ok) begin case (eff_id) ID_MISELECT: miselect_q <= wd[7:0]; ID_SISELECT: siselect_q <= wd[8:0]; ID_VSISELECT: vsiselect_q <= wd[8:0];",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:1013",
+        "line": 1013
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "RTL 用 8 位 miselect_q，容量覆盖两种配置下的最小值要求；保留/外部区间的访问合法性由后续窗口规则判定，见 LOGIC_CSR_RESERVED_WINDOW。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_CSR_SISELECT_WIDTH",
+      "file": "aia_csr.sv",
+      "module": "aia_csr",
+      "logic": "siselect/sireg 宽度取当前 XLEN 而非 SXLEN：S 模式下按 SXLEN 截断读回数据",
+      "spec_section": "AIA 2.2",
+      "spec": {
+        "value": "the widths of siselect and sireg are always the current XLEN rather than SXLEN",
+        "verbatim": "in a virtual machine, covered in the next section). Note that the widths of siselect and sireg are always the current XLEN rather than SXLEN. Hence, for example, if MXLEN = 64 and SXLEN = 32, then these registers are 64 bits when the",
+        "ref": "PAGE 22 (line 744)",
+        "line": 744
+      },
+      "rtl": {
+        "value": "cur_xlen64 = (SXLEN == 64)",
+        "verbatim": "xlen64 = (VSXLEN == 64); end else if (is_S) begin cur_xlen64 = (SXLEN == 64); xlen64 = (SXLEN == 64); end else begin cur_xlen64 = (UXLEN == 64);",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:349",
+        "line": 349
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 明确：MXLEN=64、SXLEN=32 时该组寄存器在 M 模式为 64 位、在 S 模式为 32 位；RTL 按当前模式选择 lsw 掩码实现这一行为。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_CSR_VSISELECT_WIDTH",
+      "file": "aia_csr.sv",
+      "module": "aia_csr",
+      "logic": "vsiselect/vsireg 宽度取当前 XLEN 而非 VSXLEN：虚拟机模式按 VSXLEN 截断",
+      "spec_section": "AIA 2.3",
+      "spec": {
+        "value": "the widths of vsiselect and vsireg are always the current XLEN rather than VSXLEN",
+        "verbatim": "vsiselect moves to the new position, retaining its value from before. Like siselect and sireg , the widths of vsiselect and vsireg are always the current XLEN rather than VSXLEN. Hence, for example, if HSXLEN = 64 and VSXLEN = 32, then these",
+        "ref": "PAGE 22 (line 766)",
+        "line": 766
+      },
+      "rtl": {
+        "value": "cur_xlen64 = (VSXLEN == 64)",
+        "verbatim": "xlen64 = (MXLEN == 64); end else if (is_vm) begin cur_xlen64 = (VSXLEN == 64); xlen64 = (VSXLEN == 64); end else if (is_S) begin",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:346",
+        "line": 346
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 明确 HS 模式按 HSXLEN、VS 模式按 VSXLEN 决定该组寄存器宽度；RTL 依 is_vm 分支选取对应 XLEN。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_CSR_VSIREG_VIRTUAL",
+      "file": "aia_csr.sv",
+      "module": "aia_csr",
+      "logic": "VS/VU 模式直接访问 vsireg（以及 VU 访问 sireg）产生 virtual instruction exception",
+      "spec_section": "AIA 2.3 / 2.5",
+      "spec": {
+        "value": "A virtual instruction exception is raised for attempts from VS-mode or VU-mode to directly access vsireg",
+        "verbatim": "Section 2.5 , which take precedence over this section when extension Smstateen is also implemented. A virtual instruction exception is raised for attempts from VS-mode or VU-mode to directly access vsireg , or attempts from VU-mode to access sireg . === PAGE 24 ===",
+        "ref": "PAGE 23 (line 891)",
+        "line": 891
+      },
+      "rtl": {
+        "value": "(is_VS || is_VU) && (base_id == ID_VSIREG)",
+        "verbatim": "// \"regardless of any other mstateen bits\"; bit 60 = 0 overrides it to // an illegal-instruction trap. if ((is_VS || is_VU) && (base_id == ID_VSIREG)) begin if (HAS_SMSTATEEN && !mstateen0_q[60]) exc_illegal_r = 1'b1;",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:721",
+        "line": 721
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "RTL 对该类访问置 exc_virtual_r；当 Smstateen 实现且 mstateen0[60]=0 时按 2.5 的覆盖规则改为 illegal，与 spec 的“bit60=0 才覆盖”一致。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_CSR_VGEIN_VALID",
+      "file": "aia_csr.sv",
+      "module": "aia_csr",
+      "logic": "VGEIN 必须是已实现的 guest interrupt file 编号且非零，才允许访问外部中断窗口/vstopei",
+      "spec_section": "AIA 2.3",
+      "spec": {
+        "value": "the number of an implemented guest external interrupt, not zero",
+        "verbatim": "The indirectly accessed registers for external interrupts (numbers 0x70 { 0xFF ) are accessible only when field VGEIN of hstatus is the number of an implemented guest external interrupt, not zero. If VGEIN is not the number of an implemented guest external interrupt (including the case",
+        "ref": "PAGE 24 (line 906)",
+        "line": 906
+      },
+      "rtl": {
+        "value": "vgein_valid = HAS_IMSIC && (vgein_i != 6'd0)",
+        "verbatim": "// VGEIN validity: number of an implemented guest interrupt file, not zero logic vgein_valid; assign vgein_valid = HAS_IMSIC && (vgein_i != 6'd0) && (32'(vgein_i) <= GEILEN); // --------------------------------------------------------------------------",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:360",
+        "line": 360
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 要求 VGEIN 为已实现编号且非 0；RTL 同时校验非零与不大于 GEILEN，无效时按 2.3 对 VS 置 virtual、对 M/HS 置 illegal。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_CSR_STATEEN_M_GATE",
+      "file": "aia_csr.sv",
+      "module": "aia_csr",
+      "logic": "mstateen0 的 bit60/59/58 对低权限模式访问 AIA state 做 illegal 门禁",
+      "spec_section": "AIA 2.5",
+      "spec": {
+        "value": "three bits of state-enable register mstateen0 control access",
+        "verbatim": "If extension Smstateen is implemented together with the Advanced Interrupt Architecture (AIA), three bits of state-enable register mstateen0 control access to AIA-added state from privilege modes less privileged than M-mode:",
+        "ref": "PAGE 25 (line 933)",
+        "line": 933
+      },
+      "rtl": {
+        "value": "m_gate_mask = BIT60 | BIT59",
+        "verbatim": "// under bit 59 (supervisor iprio array) or bit 58 (IMSIC state) if (is_sireg && sel_is_iprio) m_gate_mask = BIT60 | BIT59; else if (window_ext) m_gate_mask = BIT60 | (HAS_IMSIC ? BIT58 : 64'h0);",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:670",
+        "line": 670
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 规定三个 bit 为零时对应 state 从低权限访问触发 illegal trap；RTL 以 m_gate_mask 分类并统一判定。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_CSR_STATEEN_H_GATE",
+      "file": "aia_csr.sv",
+      "module": "aia_csr",
+      "logic": "hstateen0 同样定义三 bit，仅约束 VS/VU 可访问的 state；m 位为 1 而 h 位为 0 时触发 virtual exception",
+      "spec_section": "AIA 2.5",
+      "spec": {
+        "value": "the same three bits are defined also in hypervisor CSR hstateen0",
+        "verbatim": "16 RISC-V Advanced Interrupt Architecture V1.0 If the hypervisor extension is implemented, the same three bits are defined also in hypervisor CSR hstateen0 but concern only the state potentially accessible to a virtual machine executing in",
+        "ref": "PAGE 26 (line 968)",
+        "line": 968
+      },
+      "rtl": {
+        "value": "h_gate_mask = BIT60",
+        "verbatim": "if (is_vm) begin case (base_id) ID_SISELECT, ID_VSISELECT: h_gate_mask = BIT60; ID_SIREG, ID_VSIREG: begin if (window_ext) h_gate_mask = BIT60 | (HAS_IMSIC ? BIT58 : 64'h0);",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:684",
+        "line": 684
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 2.5 给出 hstateen0 的 bit60/59/58 语义及“m=1、h=0 触发 virtual”规则；RTL 仅在 is_vm 时计算 h_gate_mask 并置 virtual。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_CSR_STATEEN58_READONLY_ZERO",
+      "file": "aia_csr.sv",
+      "module": "aia_csr",
+      "logic": "无 IMSIC 时 mstateen0 的 bit58 为只读零（写掩码不含 bit58）",
+      "spec_section": "AIA 2.5",
+      "spec": {
+        "value": "If the hart does not have an IMSIC, bit 58 of mstateen0 is read-only zero",
+        "verbatim": "isters hgeip and hgeie and field VGEIN of hstatus are all read-only zeros. That effect is no longer correct. If the hart does not have an IMSIC, bit 58 of mstateen0 is read-only zero, but Smstateen has no effect on attempts to access the nonexistent IMSIC state.",
+        "ref": "PAGE 25 (line 953)",
+        "line": 953
+      },
+      "rtl": {
+        "value": "MSTATEEN_WMASK = HAS_IMSIC ?",
+        "verbatim": "localparam logic [63:0] VSIE_VIRT_MASK = IRQ_BITS_GE13; localparam logic [63:0] MSTATEEN_WMASK = HAS_IMSIC ? 64'h1C00_0000_0000_0000 : 64'h1800_0000_0000_0000;",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:100",
+        "line": 100
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "difference",
+      "detail": "spec 明确无 IMSIC 时 bit58 只读零；RTL 的 MSTATEEN_WMASK 依 HAS_IMSIC 选择是否包含 bit58 写权限。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_CSR_RESERVED_WINDOW",
+      "file": "aia_csr.sv",
+      "module": "aia_csr",
+      "logic": "iselect 落在保留区间（0x00–0x2F、0x40–0x6F）时访问 ireg 触发 illegal instruction exception",
+      "spec_section": "AIA 2.1 / 2.2",
+      "spec": {
+        "value": "attempts to access mireg will typically raise an illegal instruction exception",
+        "verbatim": "When miselect is a number in a reserved range (currently 0x00 { 0x2F , 0x40 { 0x6F , or a number above 0xFF not designated for custom use), attempts to access mireg will typically raise an illegal instruction exception. Normally, the range for external interrupts, 0x70 { 0xFF , is populated only when an IMSIC is im-",
+        "ref": "PAGE 20 (line 648)",
+        "line": 648
+      },
+      "rtl": {
+        "value": "eff_sel9 <= 9'h02F",
+        "verbatim": "// miselect -> mireg (M-level only; misELECT is 8 bits: 0x00-0xFF) if ((eff_sel9 == 9'h000) || (eff_sel9 <= 9'h02F && eff_sel9 >= 9'h000)) begin exc_illegal_r = 1'b1; // 0x00-0x2F reserved",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:787",
+        "line": 787
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 列举保留子区间并说明访问 ireg 通常触发 illegal；RTL 对 mireg/sireg/vsireg 分别按子区间判定异常类型。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_CSR_TOPI_READONLY",
+      "file": "aia_csr.sv",
+      "module": "aia_csr",
+      "logic": "mtopi/stopi/vstopi 为只读（MRO/SRO/HRO），对它们的写触发 illegal",
+      "spec_section": "AIA 2.1 / 2.2 / 2.3 Tables",
+      "spec": {
+        "value": "mtopi Machine top interrupt",
+        "verbatim": "Machine top external interrupt (only with an IMSIC) 0xFB0 MRO MXLEN mtopi Machine top interrupt Delegated and Virtual Interrupts for Supervisor Level 0x303",
+        "ref": "PAGE 20 (line 598)",
+        "line": 598
+      },
+      "rtl": {
+        "value": "ro_write = csr_we && csr_read_only(eff_id)",
+        "verbatim": "window_ext = (is_sireg || is_vsireg) && sel_is_ext; ro_write = csr_we && csr_read_only(eff_id); // State-enable classes applicable to this access (only when Smstateen",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr.sv:659",
+        "line": 659
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "三张表标注 *topi 权限分别为 MRO/SRO/HRO；RTL 的 csr_read_only() 覆盖三者并在写时置 illegal。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_IMSIC_INDIRECT_FILE",
+      "file": "aia_imsic_file.sv",
+      "module": "aia_imsic_file",
+      "logic": "为 *iselect/*ireg 的 0x70–0xFF 外部中断窗口提供 IMSIC 中断文件状态（eip/eie 等）",
+      "spec_section": "AIA 2.1 / 2.2 / 2.3",
+      "spec": {
+        "value": "external interrupts (only with an IMSIC)",
+        "verbatim": "0x30 { 0x3F major interrupt priorities 0x40 { 0x6F reserved 0x70 { 0xFF external interrupts (only with an IMSIC) miselect may also support values outside the range 0x00 { 0xFF , though no standard registers are",
+        "ref": "PAGE 19 (line 555)",
+        "line": 555
+      },
+      "rtl": {
+        "value": "module aia_imsic_file",
+        "verbatim": "// ============================================================================ module aia_imsic_file #( parameter int unsigned NUM_IDS = 63 // implemented external interrupt identities 1..NUM_IDS",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_imsic_file.sv:22",
+        "line": 1474
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 说明 0x70–0xFF 外部中断区仅在实现 IMSIC 时填充；RTL 提供最小 IMSIC 文件模型使该窗口有真实状态。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_IMSIC_EIP_EIE_DECODE",
+      "file": "aia_imsic_file.sv",
+      "module": "aia_imsic_file",
+      "logic": "间接选择值 0x80–0xBF 映射 eip、0xC0–0xFF 映射 eie 寄存器",
+      "spec_section": "AIA 2.1（外部中断窗口）",
+      "spec": {
+        "value": "external interrupts (only with an IMSIC)",
+        "verbatim": "0x30 { 0x3F major interrupt priorities 0x40 { 0x6F reserved 0x70 { 0xFF external interrupts (only with an IMSIC) miselect may also support values outside the range 0x00 { 0xFF , though no standard registers are",
+        "ref": "PAGE 19 (line 555)",
+        "line": 555
+      },
+      "rtl": {
+        "value": "assign is_eip = (sel >= 8'h80)",
+        "verbatim": "logic [63:0] shifted; logic in_range; // base_id < 64 assign is_eip = (sel >= 8'h80) && (sel <= 8'hBF); assign is_eie = (sel >= 8'hC0) && (sel <= 8'hFF);",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_imsic_file.sv:78",
+        "line": 1530
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "RTL 将外部中断窗口内的间接地址译码为 pending/enable 寄存器，供 *topei 与 *ireg 访问；属第2章窗口可达的最小状态模型。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_PKG_SM_ENCODE",
+      "file": "aplic_pkg.sv",
+      "module": "aplic_pkg",
+      "logic": "sourcecfg.SM 源模式编码：0=Inactive,1=Detached,4=Edge1,5=Edge0,6=Level1,7=Level0（Table 4.2）",
+      "spec_section": "AIA 4.5.2 Table 4.2",
+      "spec": {
+        "value": "4 Edge1 Active, edge-sensitive; interrupt asserted on rising edge",
+        "verbatim": "Detached Active, detached from the source wire 2{3 | Reserved 4 Edge1 Active, edge-sensitive; interrupt asserted on rising edge 5 Edge0 Active, edge-sensitive; interrupt asserted on falling edge",
+        "ref": "PAGE 48 (line 1851)",
+        "line": 1851
+      },
+      "rtl": {
+        "value": "SOURCE_MODE_EDGE1 = 3'd4",
+        "verbatim": "SOURCE_MODE_RESERVED2 = 3'd2, SOURCE_MODE_RESERVED3 = 3'd3, SOURCE_MODE_EDGE1 = 3'd4, SOURCE_MODE_EDGE0 = 3'd5, SOURCE_MODE_LEVEL1 = 3'd6,",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_pkg.sv:21",
+        "line": 2062
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec Table 4.2 定义 SM 编码；RTL 枚举 source_mode_e 逐项对应 0/1/4/5/6/7。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_REGCTL_TABLE41",
+      "file": "aplic_regctl.sv",
+      "module": "aplic_regctl",
+      "logic": "以 14 位偏移实现 spec Table 4.1 的寄存器地址译码（domaincfg=0x0000 等）",
+      "spec_section": "AIA 4.5 Table 4.1",
+      "spec": {
+        "value": "Table 4.1: The registers of the first 16 KiB",
+        "verbatim": "0x3008 4 bytes target[ 2 ] . . . . . . 0x3FFC 4 bytes target[ 1023 ] Table 4.1: The registers of the first 16 KiB of an interrupt domain's memory-mapped control region. === PAGE 46 ===",
+        "ref": "PAGE 45 (line 1732)",
+        "line": 1732
+      },
+      "rtl": {
+        "value": "14'h0000: begin",
+        "verbatim": "// domaincfg: 0x0000 Trace_md: only IE writable; DM/BE read-only (DOMAINCFG_003_*, 004_*) 14'h0000: begin if (IS_M_DOMAIN) begin domaincfg[8] <= sram_wdata_i[8]; // IE",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:155",
+        "line": 2225
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec Table 4.1 列出 domaincfg@0x0 等寄存器偏移；RTL 用 14 位 addr_offset 逐项 case 译码。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_DOMAINCFG_FMT",
+      "file": "aplic_regctl.sv",
+      "module": "aplic_regctl",
+      "logic": "domaincfg 格式：bits31:24 只读 0x80、bit8 IE、bit2 DM、bit0 BE，复位可写位为 0",
+      "spec_section": "AIA 4.5.1",
+      "spec": {
+        "value": "bits 31:24 read-only 0x80",
+        "verbatim": "4.5.1 Domain configuration ( domaincfg ) The domaincfg register has this format: bits 31:24 read-only 0x80 bit 8 IE bit 7 read-only 0 bit 2 DM ( WARL ) bit 0 BE ( WARL )",
+        "ref": "PAGE 46 (line 1767)",
+        "line": 1767
+      },
+      "rtl": {
+        "value": "domaincfg <= 32'h8000_0004",
+        "verbatim": "// reserved[31:24]=0x80, IE=0, DM read-only 1 (MSI mode) in every domain, BE read-only 0 domaincfg <= 32'h8000_0004; // fix (F-9): S domains forward MSIs, so DM must read 1 (AIA 4.5.1)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:133",
+        "line": 2203
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.5.1 规定高字节只读 0x80、IE 复位为 0；RTL 复位值 0x8000_0004（DM=1 为 MSI 固定模式，属实现选择，见 ASSUMPTIONS DELIVERY_MODE=msi）。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_DOMAINCFG_IE",
+      "file": "aplic_regctl.sv",
+      "module": "aplic_regctl",
+      "logic": "domaincfg.IE 是全局使能，仅 IE=1 时才发出/转发挂起且使能的中断",
+      "spec_section": "AIA 4.5.1",
+      "spec": {
+        "value": "Bit IE (Interrupt Enable) is a global enable for all active interrupt sources",
+        "verbatim": "All other register bits are reserved and read as zeros. === PAGE 47 === Chapter 4. APLIC 37 Bit IE (Interrupt Enable) is a global enable for all active interrupt sources at this interrupt domain. Only when IE = 1 are pending-and-enabled interrupts actually signaled or forwarded to harts.",
+        "ref": "PAGE 47 (line 1776)",
+        "line": 1776
+      },
+      "rtl": {
+        "value": "assign domaincfg_ie_o = domaincfg[8]",
+        "verbatim": "end endgenerate // Domain configuration assign domaincfg_ie_o = domaincfg[8]; // MSI address configuration assign mmsiaddrcfg_o = mmsiaddrcfg;",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:566",
+        "line": 2636
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 明确 IE 为全局使能；RTL 输出 domaincfg_ie_o 供选择模块门控 MSI 生成。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_SOURCECFG_MASK",
+      "file": "aplic_regctl.sv",
+      "module": "aplic_regctl",
+      "logic": "sourcecfg 写掩码保留 bit10(D) 与 bits2:0(SM)，其余保留位读 0",
+      "spec_section": "AIA 4.5.2",
+      "spec": {
+        "value": "The SM (Source Mode) field is WARL and controls whether the interrupt source is active",
+        "verbatim": "bits 2:0 SM ( WARL ) All other register bits are reserved and read as zeros. The SM (Source Mode) field is WARL and controls whether the interrupt source is active in this domain, and if so, what values or transitions on the incoming wire are interpreted as interrupts.",
+        "ref": "PAGE 48 (line 1834)",
+        "line": 1834
+      },
+      "rtl": {
+        "value": "sourcecfg[src_num] <= sram_wdata_i & 32'h0000_0407",
+        "verbatim": "if (IS_M_DOMAIN) begin sourcecfg[src_num] <= sram_wdata_i & 32'h0000_0407; // fix (F-11): D, SM / Child Index bit 0; reserved bits read 0 (AIA 4.5.2)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:169",
+        "line": 2239
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.5.2 规定 D=0 时仅 SM(bits2:0) 有效、其余读 0；RTL 掩码 0x407 保留 D 与 SM。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_SETIPNUM",
+      "file": "aplic_regctl.sv",
+      "module": "aplic_regctl",
+      "logic": "写 setipnum 的源号 i 置位该源 pending；非活动源号忽略",
+      "spec_section": "AIA 4.5.6",
+      "spec": {
+        "value": "writing 32-bit value i to register setipnum",
+        "verbatim": "4.5.6 Set interrupt-pending bit by number ( setipnum ) If i is an active interrupt source number in the domain, writing 32-bit value i to register setipnum causes the pending bit for source i to be set to one if possible. See Section 4.7 for exactly when a",
+        "ref": "PAGE 52 (line 2024)",
+        "line": 2024
+      },
+      "rtl": {
+        "value": "setipnum_write[source_num] = 1'b1",
+        "verbatim": "if (source_num >= 1 && source_num < INTP_SRC_NUM) begin setipnum_write[source_num] = 1'b1; end end // in_clrip",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:323",
+        "line": 2393
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.5.6 规定写 setipnum_i 置位源 i 的 pending；RTL 译码源号并产生单周期写脉冲。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_SETIE_READ",
+      "file": "aplic_regctl.sv",
+      "module": "aplic_regctl",
+      "logic": "读 setie[k] 返回对应源使能位，非实现源（如 bit0）为 0",
+      "spec_section": "AIA 4.5.9",
+      "spec": {
+        "value": "A read of a setie register returns the enable bits",
+        "verbatim": "enable bit for source i corresponds with register bit ( i mod 32). A read of a setie register returns the enable bits of the corresponding interrupt sources. Bit positions in the result value that do not correspond to an implemented interrupt source (such as",
+        "ref": "PAGE 53 (line 2062)",
+        "line": 2062
+      },
+      "rtl": {
+        "value": "sram_rdata_o <= {ie[0][31:1], 1'b0}",
+        "verbatim": "if (reg_idx == 0) sram_rdata_o <= {ie[0][31:1], 1'b0}; // spec bit 0 = 0 else sram_rdata_o <= ie[reg_idx];",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:447",
+        "line": 2517
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.5.9 规定读 setie 返回使能位且非实现位为 0；RTL 对 reg_idx=0 强制 bit0=0。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_CLrie_READ0",
+      "file": "aplic_regctl.sv",
+      "module": "aplic_regctl",
+      "logic": "读 clrie[k] 恒返回 0",
+      "spec_section": "AIA 4.5.11",
+      "spec": {
+        "value": "A read of a clrie register always returns zero",
+        "verbatim": "On a write to a clrie register, for each bit that is one in the 32-bit value written, the interrupt- enable bit for that source is cleared. A read of a clrie register always returns zero. 4.5.12 Clear interrupt-enable bit by number ( clrienum ) If i is an active interrupt source number in the domain, writing 32-bit value i to register clrienum",
+        "ref": "PAGE 54 (line 2082)",
+        "line": 2082
+      },
+      "rtl": {
+        "value": "else if (addr_offset >= 14'h1f00 && addr_offset <= 14'h1f7c)",
+        "verbatim": "// clrie: 0x1f00 ~ 0x1f7c — spec bit 0 (source 0) ignored else if (addr_offset >= 14'h1f00 && addr_offset <= 14'h1f7c) begin automatic int reg_idx = (addr_offset - 14'h1f00) >> 2; // portability (F-0): static init would run once",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:231",
+        "line": 2301
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.5.11 规定 clrie 读恒 0；RTL 对该地址段的读分支固定返回 '0。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_INCLRIP_RECTIFIED",
+      "file": "aplic_regctl.sv",
+      "module": "aplic_regctl",
+      "logic": "读 in_clrip[k] 应返回对应源的 rectified input（经源模式极性修正后的输入）",
+      "spec_section": "AIA 4.5.7",
+      "spec": {
+        "value": "returns the rectified input values (Section 4.5.2 )",
+        "verbatim": "clrip[ 0 ] { in clrip[ 31 ] ) Reading register in clrip[ k ] returns the rectified input values (Section 4.5.2 ) for interrupt sources k \u0002 32 through k \u0002 32 + 31, while writing in",
+        "ref": "PAGE 53 (line 2036)",
+        "line": 2036
+      },
+      "rtl": {
+        "value": "sram_rdata_o <= raw_input_i[reg_idx]",
+        "verbatim": "if (reg_idx < INTP_REG) begin sram_rdata_o <= raw_input_i[reg_idx]; end else begin sram_rdata_o <= '0;",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430",
+        "line": 2500
+      },
+      "expect": "violates",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.5.7 明确 in_clrip 读返回 rectified input（第4.5.2节定义的极性修正值），且非实现源位为 0；RTL 却直接返回 aplic_intp 打包的 raw_input_i（未经 sourcecfg 极性修正的原始输入线 aplic_intp_src_i），与 spec 要求冲突，属 RTL 潜在 bug。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "VALUE_DIFF"
+    },
+    {
+      "id": "LOGIC_APLC_GENMSI_BUSY",
+      "file": "aplic_regctl.sv",
+      "module": "aplic_regctl",
+      "logic": "写 genmsi 令 Busy 置 1，MSI 发出后清 0；Busy 为 bit12 只读",
+      "spec_section": "AIA 4.5.15",
+      "spec": {
+        "value": "a write to genmsi causes Busy to become one (true)",
+        "verbatim": "All other register bits are reserved and read as zeros. The Busy bit is ordinarily zero (false), but a write to genmsi causes Busy to become one (true), indicating an extempore MSI is pending. The Hart Index field specifies the destination hart, and",
+        "ref": "PAGE 55 (line 2128)",
+        "line": 2128
+      },
+      "rtl": {
+        "value": "if (genmsi_write_pulse && !genmsi_busy)",
+        "verbatim": "end else begin // GenMSI busy handling if (genmsi_write_pulse && !genmsi_busy) begin genmsi_busy <= 1'b1; end else if (genmsi_busy_i) begin",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:145",
+        "line": 2215
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.5.15 规定写 genmsi 置 Busy；RTL 以 genmsi_busy 寄存器置位/清除，并在读数据 bit12 回送。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_INTP_EDGE",
+      "file": "aplic_intp.sv",
+      "module": "aplic_intp",
+      "logic": "Edge1/Edge0 模式在 rectified input 跳变沿置位 pending",
+      "spec_section": "AIA 4.7",
+      "spec": {
+        "value": "The pending bit is set to one by a low-to-high transition in the rectified input value",
+        "verbatim": "48 RISC-V Advanced Interrupt Architecture V1.0 If the source mode is Edge1 or Edge0: ffl The pending bit is set to one by a low-to-high transition in the rectified input value, or by a relevant write to a setip or setipnum register. ffl The pending bit is cleared when the interrupt is claimed at the APLIC or forwarded by MSI,",
+        "ref": "PAGE 58 (line 2225)",
+        "line": 2225
+      },
+      "rtl": {
+        "value": "assign edge_detect[i] = (sourcecfg_sm_i[i] == 3'd4",
+        "verbatim": "// fix (F-7): level1/level0 also detect the transition to the active level (modes 6/7) assign edge_detect[i] = (sourcecfg_sm_i[i] == 3'd4 || sourcecfg_sm_i[i] == 3'd6) ? (corrected_input[i] & ~prev_corrected_input[i]) :",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_intp.sv:54",
+        "line": 1975
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.7 规定边沿模式由 rectified input 跳变置 pending；RTL edge_detect 按 SM=4/5/6/7 生成上升/下降沿。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_INTP_LEVEL_MSI",
+      "file": "aplic_intp.sv",
+      "module": "aplic_intp",
+      "logic": "MSI 模式下电平源：rectified input 为高时可由 setip/setipnum 置 pending，为低时清 pending",
+      "spec_section": "AIA 4.7",
+      "spec": {
+        "value": "pending bit may also be set by a relevant write to a setip or setipnum register when the rectified input value is high",
+        "verbatim": "ffl The pending bit is set to one by a low-to-high transition in the rectified input value. The pending bit may also be set by a relevant write to a setip or setipnum register when the rectified input value is high, but not when the rectified input value is low. ffl The pending bit is cleared whenever the rectified input value is low, when the interrupt is",
+        "ref": "PAGE 58 (line 2241)",
+        "line": 2241
+      },
+      "rtl": {
+        "value": "ip_next[i] = (level_detect[i] && (edge_detect[i] || ip_set[i]))",
+        "verbatim": "3'd4,3'd5: ip_next[i] = (edge_detect[i] || ip_set[i]) ? 1'b1 : (ip_clear[i] ? 1'b0 : ip[i]); 3'd6,3'd7: ip_next[i] = (level_detect[i] && (edge_detect[i] || ip_set[i])) ? 1'b1 : (ip_clear[i] || !level_detect[i] ? 1'b0 : ip[i]); default: ip_next[i] = ip[i];",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_intp.sv:87",
+        "line": 2008
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.7 MSI 电平规则：仅在 rectified input 为高时置位、为低时清除；RTL 以 level_detect 门控 ip_set 并在 !level_detect 时清零。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_SEL_MSIDATA",
+      "file": "aplic_sel.sv",
+      "module": "aplic_sel",
+      "logic": "MSI 数据取自 target[i].EIID，零扩展到 32 位",
+      "spec_section": "AIA 4.9.1",
+      "spec": {
+        "value": "The data for an outgoing MSI write is taken from the EIID field of target",
+        "verbatim": "Represented in the terms of Section 3.6 , HHXW = j , LHXW = k , HHXS = E \u0000 24, LHXS = D \u0000 12, and Base PPN = B >> 12. The data for an outgoing MSI write is taken from the EIID field of target[ i ] , zero-extended to 32 bits. An MSI's 32-bit data is always written in little-endian byte order, regardless of the BE",
+        "ref": "PAGE 62 (line 2422)",
+        "line": 2422
+      },
+      "rtl": {
+        "value": "msi_data = {20'h0, target_eiid_i[src_idx]}",
+        "verbatim": "msi_addr = ({20'h0, msiaddrcfgh_i[11:0], msiaddrcfg_i} | (64'(target_hart_idx_i[src_idx]) << 7) | 64'(target_guest_idx_i[src_idx])) << 12; msi_data = {20'h0, target_eiid_i[src_idx]}; end else begin msi_genmsi = 1'b0; msi_addr = '0;",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_sel.sv:104",
+        "line": 2764
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.9.1 规定 MSI 数据=EIID 零扩展；RTL 将 11 位 EIID 零扩展到 32 位。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_SEL_PRIORITY",
+      "file": "aplic_sel.sv",
+      "module": "aplic_sel",
+      "logic": "挂起且使能的源中按最低源号优先选中转发",
+      "spec_section": "AIA 4.4 / 4.8",
+      "spec": {
+        "value": "Interrupt-pending and interrupt-enable bits. For an inactive source",
+        "verbatim": "For a source that is inactive in the domain, source configuration controls any delegation to a child domain. ffl Interrupt-pending and interrupt-enable bits. For an inactive source, these two bits are read- only zeros. Otherwise, the pending bit records an interrupt that arrived and has not yet been",
+        "ref": "PAGE 44 (line 1666)",
+        "line": 1666
+      },
+      "rtl": {
+        "value": "selected_ip[i] = 1'b1",
+        "verbatim": "for (int i = 1; i < INTP_SRC_NUM; i++) begin if (active_ip[i]) begin selected_ip[i] = 1'b1; break; end end end",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_sel.sv:74",
+        "line": 2734
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.4 定义 pending/enable 与 target 选择；RTL 以最小索引优先选中活动源（低源号为默认优先级）。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_DOMAIN_INTEGRATE",
+      "file": "aplic_domain.sv",
+      "module": "aplic_domain",
+      "logic": "单个中断域集成源配置、pending/enable、target 三类每源组件（regctl+intp+sel）",
+      "spec_section": "AIA 4.4",
+      "spec": {
+        "value": "An individual interrupt domain has the following components for each interrupt source",
+        "verbatim": "appears to software as though it were a root domain, without visibility of the domains above it in the hierarchy. An individual interrupt domain has the following components for each interrupt source at the APLIC: ffl Source configuration. This determines whether the specific source is active in the domain",
+        "ref": "PAGE 44 (line 1660)",
+        "line": 1660
+      },
+      "rtl": {
+        "value": "aplic_regctl #(",
+        "verbatim": ".raw_input_o(raw_input) ); // Register Control Module aplic_regctl #( .INTP_SRC_NUM(INTP_SRC_NUM), .INTP_REG(INTP_REG),",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_domain.sv:100",
+        "line": 1821
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.4 列出每域三类组件；RTL aplic_domain 实例化 regctl/intp/sel 分别落地源配置、pending/enable 与目标选择。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_TOP_MULTIDOMAIN",
+      "file": "aplic_top.sv",
+      "module": "aplic_top",
+      "logic": "顶层地址按位译码区分 M 域与多个 S 域，符合 spec 多中断域结构",
+      "spec_section": "AIA 4.2 / 4.4",
+      "spec": {
+        "value": "Although an APLIC with multiple interrupt domains may appear to duplicate the per-source state listed above",
+        "verbatim": "domain has a final set of components for controlling interrupt delivery to harts, one instance per hart in the domain. Although an APLIC with multiple interrupt domains may appear to duplicate the per-source state listed above (source configuration, etc.) by a factor equal to the number of domains, in",
+        "ref": "PAGE 44 (line 1676)",
+        "line": 1676
+      },
+      "rtl": {
+        "value": "assign is_m_domain = (paddr[24] == 1'b0)",
+        "verbatim": "logic [13:0] domain_offset; assign is_m_domain = (paddr[24] == 1'b0); // M domain when bit 24 is 0 assign is_s_domain = (paddr[24] == 1'b1); // S domain when bit 24 is 1",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_top.sv:92",
+        "line": 2912
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.4 说明 APLIC 可含多个中断域；RTL 顶层以 paddr[24] 区分 M/S 域、paddr[23:14] 选 S 域索引。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_ARB",
+      "file": "msi_arbiter.sv",
+      "module": "msi_arbiter",
+      "logic": "多个中断域的 MSI 经仲裁合流到单一输出端口（M 域优先，按索引仲裁）",
+      "spec_section": "AIA 4.9",
+      "spec": {
+        "value": "In MSI delivery mode , interrupts are forwarded by the APLIC as MSIs to harts",
+        "verbatim": "In direct delivery mode , interrupts are prioritized and signaled directly to harts by the APLIC itself. In MSI delivery mode , interrupts are forwarded by the APLIC as MSIs to harts, presumably for further handling by IMSICs at those harts. A given APLIC implementation may support either or",
+        "ref": "PAGE 47 (line 1783)",
+        "line": 1783
+      },
+      "rtl": {
+        "value": "module msi_arbiter",
+        "verbatim": "// Arbitrates MSI requests from multiple domains with priority: genmsi > msi, M > S[low] > S[high] module msi_arbiter #( parameter int S_DOMAIN_NUM = 2 ) ( input logic clk_i,",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_arbiter.sv:6",
+        "line": 3163
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.5.1/4.9 规定 MSI 模式下 APLIC 把中断作为 MSI 转发；RTL 以仲裁器合流多域 MSI 请求。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_FIFO",
+      "file": "msi_fifo.sv",
+      "module": "msi_fifo",
+      "logic": "待发 MSI 以 FIFO 缓冲，按最小延迟发出",
+      "spec_section": "AIA 4.5.15",
+      "spec": {
+        "value": "A pending extempore MSI should be sent by the APLIC with minimal delay",
+        "verbatim": "at machine level, and for a supervisor-level interrupt domain, an extempore MSI is sent to the destination hart at supervisor level. A pending extempore MSI should be sent by the APLIC with minimal delay. Once it has left the APLIC and the APLIC is able to accept a new write to genmsi for another extempore MSI, Busy",
+        "ref": "PAGE 55 (line 2135)",
+        "line": 2135
+      },
+      "rtl": {
+        "value": "module msi_fifo",
+        "verbatim": "// Simple FIFO for MSI address and data // Separate FIFOs for AW and W channels module msi_fifo #( parameter int DEPTH = 4, parameter int WIDTH = 64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_fifo.sv:6",
+        "line": 3375
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.5.15 要求待发 MSI 尽快发出；RTL 以 FIFO 缓冲地址/数据并握手输出。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_AXI",
+      "file": "msi_axi.sv",
+      "module": "msi_axi",
+      "logic": "MSI 通过 AXI4 写通道发出，32 位数据小端序",
+      "spec_section": "AIA 4.9.1",
+      "spec": {
+        "value": "An MSI's 32-bit data is always written in little-endian byte order",
+        "verbatim": "The data for an outgoing MSI write is taken from the EIID field of target[ i ] , zero-extended to 32 bits. An MSI's 32-bit data is always written in little-endian byte order, regardless of the BE field of the domain's domaincfg register.",
+        "ref": "PAGE 62 (line 2423)",
+        "line": 2423
+      },
+      "rtl": {
+        "value": "module msi_axi",
+        "verbatim": "// Converts SRAM protocol MSI transactions to AXI4 write transactions module msi_axi #( parameter int AXI_ID_WIDTH = 4, parameter int AXI_ADDR_WIDTH = 64,",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/msi_axi.sv:6",
+        "line": 3251
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.9.1 规定 MSI 数据恒为小端字节序；RTL 以 AXI4 写通道发送 32 位数据。总线类型属实现选择（ASSUMPTIONS MSI_PORT=AXI4）。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    },
+    {
+      "id": "LOGIC_APLC_APB_ALIGN",
+      "file": "apb_to_sram.sv",
+      "module": "apb_to_sram",
+      "logic": "控制区仅支持自然对齐的 32 位读写，非对齐访问报错",
+      "spec_section": "AIA 4.5",
+      "spec": {
+        "value": "Only naturally aligned 32-bit simple reads and writes are supported",
+        "verbatim": "All other bytes in an interrupt file's 4-KiB memory region are reserved and must be implemented as read-only zeros. Only naturally aligned 32-bit simple reads and writes are supported within an interrupt file's memory region. Writes to read-only bytes are ignored. For other forms of accesses (other sizes,",
+        "ref": "PAGE 30 (line 1123)",
+        "line": 1123
+      },
+      "rtl": {
+        "value": "assign addr_aligned = (paddr[1:0] == 2'b00)",
+        "verbatim": "// Address alignment check (must be 32-bit aligned) logic addr_aligned; assign addr_aligned = (paddr[1:0] == 2'b00); // Address offset (within 16KB domain) assign sram_addr_o = paddr[13:0];",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/apb_to_sram.sv:40",
+        "line": 1650
+      },
+      "expect": "conforms",
+      "on_missing_rtl": "not_found",
+      "detail": "spec 4.5 规定仅自然对齐 32 位访问；RTL 校验 paddr[1:0]==0，非对齐置 pslverr。总线类型属实现选择（ASSUMPTIONS BUS=APB3）。",
+      "severity": "error",
+      "assumption_key": "",
+      "assumption_value": "",
+      "status": "MATCH"
+    }
+  ],
+  "source_label": "spec 文档（权威基准）+ RTL 代码（比对对象）",
+  "assumptions": {
+    "BUS": "APB3",
+    "MSI_PORT": "AXI4 write channel",
+    "SOURCES": "1023",
+    "M_DOMAIN_BASE": "0x00000000",
+    "S_DOMAINS": "2",
+    "S_DOMAIN_BASE": "0x01000000",
+    "S_DOMAIN_STRIDE": "0x4000",
+    "S_DOMAIN_CHILDREN": "0",
+    "DELIVERY_MODE": "msi",
+    "ENDIANNESS": "little",
+    "HART_INDEX_BITS": "14",
+    "GUEST_INDEX_BITS": "6",
+    "EIID_BITS": "11",
+    "HHXS": "0",
+    "HHXW": "0",
+    "LHXS": "7",
+    "LHXW": "15",
+    "MSIADDRCFG_LOCK_AT_RESET": "0"
+  },
+  "spec_facts": [
+    {
+      "id": "CSR_ADDR_M_MISELECT",
+      "value": "0x350",
+      "verbatim": "0x350\nMRW\nXLEN\nmiselect",
+      "ref": "PAGE 20 (line 568)"
+    },
+    {
+      "id": "CSR_ADDR_M_MIREG",
+      "value": "0x351",
+      "verbatim": "0x351\nMRW\nXLEN\nmireg",
+      "ref": "PAGE 20 (line 573)"
+    },
+    {
+      "id": "CSR_ADDR_M_MIE",
+      "value": "0x304",
+      "verbatim": "0x304\nMRW\n64\nmie",
+      "ref": "PAGE 20 (line 579)"
+    },
+    {
+      "id": "CSR_ADDR_M_MIP",
+      "value": "0x344",
+      "verbatim": "0x344\nMRW\n64\nmip",
+      "ref": "PAGE 20 (line 584)"
+    },
+    {
+      "id": "CSR_ADDR_M_MTOPEI",
+      "value": "0x35C",
+      "verbatim": "0x35C\nMRW\nMXLEN\nmtopei",
+      "ref": "PAGE 20 (line 589)"
+    },
+    {
+      "id": "CSR_ADDR_M_MTOPI",
+      "value": "0xFB0",
+      "verbatim": "0xFB0\nMRO\nMXLEN\nmtopi",
+      "ref": "PAGE 20 (line 595)"
+    },
+    {
+      "id": "CSR_ADDR_M_MIDELEG",
+      "value": "0x303",
+      "verbatim": "0x303\nMRW\n64\nmideleg",
+      "ref": "PAGE 20 (line 601)"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIEN",
+      "value": "0x308",
+      "verbatim": "0x308\nMRW\n64\nmvien",
+      "ref": "PAGE 20 (line 606)"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIP",
+      "value": "0x309",
+      "verbatim": "0x309\nMRW\n64\nmvip",
+      "ref": "PAGE 20 (line 611)"
+    },
+    {
+      "id": "CSR_ADDR_M_MIDELEGH",
+      "value": "0x313",
+      "verbatim": "0x313\nMRW\n32\nmidelegh",
+      "ref": "PAGE 20 (line 617)"
+    },
+    {
+      "id": "CSR_ADDR_M_MIEH",
+      "value": "0x314",
+      "verbatim": "0x314\nMRW\n32\nmieh",
+      "ref": "PAGE 20 (line 622)"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIENH",
+      "value": "0x318",
+      "verbatim": "0x318\nMRW\n32\nmvienh",
+      "ref": "PAGE 20 (line 627)"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIPH",
+      "value": "0x319",
+      "verbatim": "0x319\nMRW\n32\nmviph",
+      "ref": "PAGE 20 (line 632)"
+    },
+    {
+      "id": "CSR_ADDR_M_MIPH",
+      "value": "0x354",
+      "verbatim": "0x354\nMRW\n32\nmiph",
+      "ref": "PAGE 20 (line 637)"
+    },
+    {
+      "id": "CSR_ADDR_S_SISELECT",
+      "value": "0x150",
+      "verbatim": "0x150\nSRW\nXLEN\nsiselect",
+      "ref": "PAGE 21 (line 676)"
+    },
+    {
+      "id": "CSR_ADDR_S_SIREG",
+      "value": "0x151",
+      "verbatim": "0x151\nSRW\nXLEN\nsireg",
+      "ref": "PAGE 21 (line 681)"
+    },
+    {
+      "id": "CSR_ADDR_S_SIE",
+      "value": "0x104",
+      "verbatim": "0x104\nSRW\n64\nsie",
+      "ref": "PAGE 21 (line 687)"
+    },
+    {
+      "id": "CSR_ADDR_S_SIP",
+      "value": "0x144",
+      "verbatim": "0x144\nSRW\n64\nsip",
+      "ref": "PAGE 21 (line 692)"
+    },
+    {
+      "id": "CSR_ADDR_S_STOPEI",
+      "value": "0x15C",
+      "verbatim": "0x15C\nSRW\nSXLEN\nstopei",
+      "ref": "PAGE 21 (line 697)"
+    },
+    {
+      "id": "CSR_ADDR_S_STOPI",
+      "value": "0xDB0",
+      "verbatim": "0xDB0\nSRO\nSXLEN\nstopi",
+      "ref": "PAGE 21 (line 703)"
+    },
+    {
+      "id": "CSR_ADDR_S_SIEH",
+      "value": "0x114",
+      "verbatim": "0x114\nSRW\n32\nsieh",
+      "ref": "PAGE 21 (line 709)"
+    },
+    {
+      "id": "CSR_ADDR_S_SIPH",
+      "value": "0x154",
+      "verbatim": "0x154\nSRW\n32\nsiph",
+      "ref": "PAGE 21 (line 714)"
+    },
+    {
+      "id": "CSR_ADDR_H_HIDELEG",
+      "value": "0x603",
+      "verbatim": "0x603\nHRW\n64\nhideleg",
+      "ref": "PAGE 23 (line 779)"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIEN",
+      "value": "0x608",
+      "verbatim": "0x608\nHRW\n64\nhvien",
+      "ref": "PAGE 23 (line 784)"
+    },
+    {
+      "id": "CSR_ADDR_H_HVICTL",
+      "value": "0x609",
+      "verbatim": "0x609\nHRW\nHSXLEN\nhvictl",
+      "ref": "PAGE 23 (line 789)"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIP",
+      "value": "0x645",
+      "verbatim": "0x645\nHRW\n64\nhvip",
+      "ref": "PAGE 23 (line 794)"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO1",
+      "value": "0x646",
+      "verbatim": "0x646\nHRW\n64\nhviprio1",
+      "ref": "PAGE 23 (line 799)"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO2",
+      "value": "0x647",
+      "verbatim": "0x647\nHRW\n64\nhviprio2",
+      "ref": "PAGE 23 (line 804)"
+    },
+    {
+      "id": "CSR_ADDR_H_VSISELECT",
+      "value": "0x250",
+      "verbatim": "0x250\nHRW\nXLEN\nvsiselect",
+      "ref": "PAGE 23 (line 810)"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIREG",
+      "value": "0x251",
+      "verbatim": "0x251\nHRW\nXLEN\nvsireg",
+      "ref": "PAGE 23 (line 815)"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIE",
+      "value": "0x204",
+      "verbatim": "0x204\nHRW\n64\nvsie",
+      "ref": "PAGE 23 (line 821)"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIP",
+      "value": "0x244",
+      "verbatim": "0x244\nHRW\n64\nvsip",
+      "ref": "PAGE 23 (line 826)"
+    },
+    {
+      "id": "CSR_ADDR_H_VSTOPEI",
+      "value": "0x25C",
+      "verbatim": "0x25C\nHRW\nVSXLEN\nvstopei",
+      "ref": "PAGE 23 (line 831)"
+    },
+    {
+      "id": "CSR_ADDR_H_VSTOPI",
+      "value": "0xEB0",
+      "verbatim": "0xEB0\nHRO\nVSXLEN\nvstopi",
+      "ref": "PAGE 23 (line 837)"
+    },
+    {
+      "id": "CSR_ADDR_H_HIDELEGH",
+      "value": "0x613",
+      "verbatim": "0x613\nHRW\n32\nhidelegh",
+      "ref": "PAGE 23 (line 843)"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIENH",
+      "value": "0x618",
+      "verbatim": "0x618\nHRW\n32\nhvienh",
+      "ref": "PAGE 23 (line 848)"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPH",
+      "value": "0x655",
+      "verbatim": "0x655\nHRW\n32\nhviph",
+      "ref": "PAGE 23 (line 853)"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO1H",
+      "value": "0x656",
+      "verbatim": "0x656\nHRW\n32\nhviprio1h",
+      "ref": "PAGE 23 (line 858)"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO2H",
+      "value": "0x657",
+      "verbatim": "0x657\nHRW\n32\nhviprio2h",
+      "ref": "PAGE 23 (line 863)"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIEH",
+      "value": "0x214",
+      "verbatim": "0x214\nHRW\n32\nvsieh",
+      "ref": "PAGE 23 (line 868)"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIPH",
+      "value": "0x254",
+      "verbatim": "0x254\nHRW\n32\nvsiph",
+      "ref": "PAGE 23 (line 873)"
+    },
+    {
+      "id": "STATEEN_BIT_60",
+      "value": "60",
+      "verbatim": "bit 60 CSRs siselect , sireg , vsiselect , and vsireg",
+      "ref": "PAGE 25 (line 935)"
+    },
+    {
+      "id": "STATEEN_BIT_59",
+      "value": "59",
+      "verbatim": "bit 59 all other state added by the AIA and not controlled by bits 60 and 58",
+      "ref": "PAGE 25 (line 936)"
+    },
+    {
+      "id": "STATEEN_BIT_58",
+      "value": "58",
+      "verbatim": "bit 58 all IMSIC state, including CSRs stopei and vstopei",
+      "ref": "PAGE 25 (line 937)"
+    }
+  ],
+  "rtl_facts": [
+    {
+      "id": "CSR_ADDR_M_MISELECT",
+      "value": "0x350",
+      "verbatim": "localparam logic [11:0] CSR_MISELECT    = 12'h350; // MRW  XLEN",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1267"
+    },
+    {
+      "id": "CSR_ADDR_M_MIREG",
+      "value": "0x351",
+      "verbatim": "localparam logic [11:0] CSR_MIREG       = 12'h351; // MRW  XLEN",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1268"
+    },
+    {
+      "id": "CSR_ADDR_M_MIE",
+      "value": "0x304",
+      "verbatim": "localparam logic [11:0] CSR_MIE         = 12'h304; // MRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1269"
+    },
+    {
+      "id": "CSR_ADDR_M_MIP",
+      "value": "0x344",
+      "verbatim": "localparam logic [11:0] CSR_MIP         = 12'h344; // MRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1270"
+    },
+    {
+      "id": "CSR_ADDR_M_MTOPEI",
+      "value": "0x35C",
+      "verbatim": "localparam logic [11:0] CSR_MTOPEI      = 12'h35C; // MRW  MXLEN (IMSIC only)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1271"
+    },
+    {
+      "id": "CSR_ADDR_M_MTOPI",
+      "value": "0xFB0",
+      "verbatim": "localparam logic [11:0] CSR_MTOPI       = 12'hFB0; // MRO  MXLEN",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1272"
+    },
+    {
+      "id": "CSR_ADDR_M_MIDELEG",
+      "value": "0x303",
+      "verbatim": "localparam logic [11:0] CSR_MIDELEG     = 12'h303; // MRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1273"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIEN",
+      "value": "0x308",
+      "verbatim": "localparam logic [11:0] CSR_MVIEN       = 12'h308; // MRW  64 (S-mode only)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1274"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIP",
+      "value": "0x309",
+      "verbatim": "localparam logic [11:0] CSR_MVIP        = 12'h309; // MRW  64 (S-mode only)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1275"
+    },
+    {
+      "id": "CSR_ADDR_M_MIDELEGH",
+      "value": "0x313",
+      "verbatim": "localparam logic [11:0] CSR_MIDELEGH    = 12'h313; // MRW  32 (RV32, S-mode only)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1276"
+    },
+    {
+      "id": "CSR_ADDR_M_MIEH",
+      "value": "0x314",
+      "verbatim": "localparam logic [11:0] CSR_MIEH        = 12'h314; // MRW  32 (RV32)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1277"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIENH",
+      "value": "0x318",
+      "verbatim": "localparam logic [11:0] CSR_MVIENH      = 12'h318; // MRW  32 (RV32, S-mode only)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1278"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIPH",
+      "value": "0x319",
+      "verbatim": "localparam logic [11:0] CSR_MVIPH       = 12'h319; // MRW  32 (RV32, S-mode only)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1279"
+    },
+    {
+      "id": "CSR_ADDR_M_MIPH",
+      "value": "0x354",
+      "verbatim": "localparam logic [11:0] CSR_MIPH        = 12'h354; // MRW  32 (RV32)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1280"
+    },
+    {
+      "id": "CSR_ADDR_S_SISELECT",
+      "value": "0x150",
+      "verbatim": "localparam logic [11:0] CSR_SISELECT    = 12'h150; // SRW  XLEN",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1283"
+    },
+    {
+      "id": "CSR_ADDR_S_SIREG",
+      "value": "0x151",
+      "verbatim": "localparam logic [11:0] CSR_SIREG       = 12'h151; // SRW  XLEN",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1284"
+    },
+    {
+      "id": "CSR_ADDR_S_SIE",
+      "value": "0x104",
+      "verbatim": "localparam logic [11:0] CSR_SIE         = 12'h104; // SRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1285"
+    },
+    {
+      "id": "CSR_ADDR_S_SIP",
+      "value": "0x144",
+      "verbatim": "localparam logic [11:0] CSR_SIP         = 12'h144; // SRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1286"
+    },
+    {
+      "id": "CSR_ADDR_S_STOPEI",
+      "value": "0x15C",
+      "verbatim": "localparam logic [11:0] CSR_STOPEI      = 12'h15C; // SRW  SXLEN (IMSIC only)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1287"
+    },
+    {
+      "id": "CSR_ADDR_S_STOPI",
+      "value": "0xDB0",
+      "verbatim": "localparam logic [11:0] CSR_STOPI       = 12'hDB0; // SRO  SXLEN",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1288"
+    },
+    {
+      "id": "CSR_ADDR_S_SIEH",
+      "value": "0x114",
+      "verbatim": "localparam logic [11:0] CSR_SIEH        = 12'h114; // SRW  32 (RV32)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1289"
+    },
+    {
+      "id": "CSR_ADDR_S_SIPH",
+      "value": "0x154",
+      "verbatim": "localparam logic [11:0] CSR_SIPH        = 12'h154; // SRW  32 (RV32)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1290"
+    },
+    {
+      "id": "CSR_ADDR_H_HIDELEG",
+      "value": "0x603",
+      "verbatim": "localparam logic [11:0] CSR_HIDELEG     = 12'h603; // HRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1293"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIEN",
+      "value": "0x608",
+      "verbatim": "localparam logic [11:0] CSR_HVIEN       = 12'h608; // HRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1294"
+    },
+    {
+      "id": "CSR_ADDR_H_HVICTL",
+      "value": "0x609",
+      "verbatim": "localparam logic [11:0] CSR_HVICTL      = 12'h609; // HRW  HSXLEN",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1295"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIP",
+      "value": "0x645",
+      "verbatim": "localparam logic [11:0] CSR_HVIP        = 12'h645; // HRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1296"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO1",
+      "value": "0x646",
+      "verbatim": "localparam logic [11:0] CSR_HVIPRIO1    = 12'h646; // HRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1297"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO2",
+      "value": "0x647",
+      "verbatim": "localparam logic [11:0] CSR_HVIPRIO2    = 12'h647; // HRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1298"
+    },
+    {
+      "id": "CSR_ADDR_H_VSISELECT",
+      "value": "0x250",
+      "verbatim": "localparam logic [11:0] CSR_VSISELECT   = 12'h250; // HRW  XLEN",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1299"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIREG",
+      "value": "0x251",
+      "verbatim": "localparam logic [11:0] CSR_VSIREG      = 12'h251; // HRW  XLEN",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1300"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIE",
+      "value": "0x204",
+      "verbatim": "localparam logic [11:0] CSR_VSIE        = 12'h204; // HRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1301"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIP",
+      "value": "0x244",
+      "verbatim": "localparam logic [11:0] CSR_VSIP        = 12'h244; // HRW  64",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1302"
+    },
+    {
+      "id": "CSR_ADDR_H_VSTOPEI",
+      "value": "0x25C",
+      "verbatim": "localparam logic [11:0] CSR_VSTOPEI     = 12'h25C; // HRW  VSXLEN (IMSIC only)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1303"
+    },
+    {
+      "id": "CSR_ADDR_H_VSTOPI",
+      "value": "0xEB0",
+      "verbatim": "localparam logic [11:0] CSR_VSTOPI      = 12'hEB0; // HRO  VSXLEN",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1304"
+    },
+    {
+      "id": "CSR_ADDR_H_HIDELEGH",
+      "value": "0x613",
+      "verbatim": "localparam logic [11:0] CSR_HIDELEGH    = 12'h613; // HRW  32 (RV32)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1305"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIENH",
+      "value": "0x618",
+      "verbatim": "localparam logic [11:0] CSR_HVIENH      = 12'h618; // HRW  32 (RV32)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1306"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPH",
+      "value": "0x655",
+      "verbatim": "localparam logic [11:0] CSR_HVIPH       = 12'h655; // HRW  32 (RV32)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1307"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO1H",
+      "value": "0x656",
+      "verbatim": "localparam logic [11:0] CSR_HVIPRIO1H   = 12'h656; // HRW  32 (RV32)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1308"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO2H",
+      "value": "0x657",
+      "verbatim": "localparam logic [11:0] CSR_HVIPRIO2H   = 12'h657; // HRW  32 (RV32)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1309"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIEH",
+      "value": "0x214",
+      "verbatim": "localparam logic [11:0] CSR_VSIEH       = 12'h214; // HRW  32 (RV32)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1310"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIPH",
+      "value": "0x254",
+      "verbatim": "localparam logic [11:0] CSR_VSIPH       = 12'h254; // HRW  32 (RV32)",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1311"
+    },
+    {
+      "id": "STATEEN_BIT_60",
+      "value": "60",
+      "verbatim": "localparam int unsigned STATEEN_SELECT = 60; // siselect,sireg,vsiselect,vsireg",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1333"
+    },
+    {
+      "id": "STATEEN_BIT_59",
+      "value": "59",
+      "verbatim": "localparam int unsigned STATEEN_OTHER  = 59; // all other AIA state not in 60/58",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1334"
+    },
+    {
+      "id": "STATEEN_BIT_58",
+      "value": "58",
+      "verbatim": "localparam int unsigned STATEEN_IMSIC  = 58; // all IMSIC state incl. stopei/vstopei",
+      "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1335"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "CSR_ADDR_M_MISELECT",
+      "label": "miselect 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x350",
+        "verbatim": "0x350\nMRW\nXLEN\nmiselect",
+        "ref": "PAGE 20 (line 568)",
+        "line": 568
+      },
+      "rtl": {
+        "value": "0x350",
+        "verbatim": "localparam logic [11:0] CSR_MISELECT    = 12'h350; // MRW  XLEN",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1267",
+        "line": 1267
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 miselect 的 CSR 编号须与 RTL 中 CSR_MISELECT 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MIREG",
+      "label": "mireg 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x351",
+        "verbatim": "0x351\nMRW\nXLEN\nmireg",
+        "ref": "PAGE 20 (line 573)",
+        "line": 573
+      },
+      "rtl": {
+        "value": "0x351",
+        "verbatim": "localparam logic [11:0] CSR_MIREG       = 12'h351; // MRW  XLEN",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1268",
+        "line": 1268
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 mireg 的 CSR 编号须与 RTL 中 CSR_MIREG 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MIE",
+      "label": "mie 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x304",
+        "verbatim": "0x304\nMRW\n64\nmie",
+        "ref": "PAGE 20 (line 579)",
+        "line": 579
+      },
+      "rtl": {
+        "value": "0x304",
+        "verbatim": "localparam logic [11:0] CSR_MIE         = 12'h304; // MRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1269",
+        "line": 1269
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 mie 的 CSR 编号须与 RTL 中 CSR_MIE 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MIP",
+      "label": "mip 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x344",
+        "verbatim": "0x344\nMRW\n64\nmip",
+        "ref": "PAGE 20 (line 584)",
+        "line": 584
+      },
+      "rtl": {
+        "value": "0x344",
+        "verbatim": "localparam logic [11:0] CSR_MIP         = 12'h344; // MRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1270",
+        "line": 1270
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 mip 的 CSR 编号须与 RTL 中 CSR_MIP 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MTOPEI",
+      "label": "mtopei 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x35C",
+        "verbatim": "0x35C\nMRW\nMXLEN\nmtopei",
+        "ref": "PAGE 20 (line 589)",
+        "line": 589
+      },
+      "rtl": {
+        "value": "0x35C",
+        "verbatim": "localparam logic [11:0] CSR_MTOPEI      = 12'h35C; // MRW  MXLEN (IMSIC only)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1271",
+        "line": 1271
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 mtopei 的 CSR 编号须与 RTL 中 CSR_MTOPEI 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MTOPI",
+      "label": "mtopi 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0xFB0",
+        "verbatim": "0xFB0\nMRO\nMXLEN\nmtopi",
+        "ref": "PAGE 20 (line 595)",
+        "line": 595
+      },
+      "rtl": {
+        "value": "0xFB0",
+        "verbatim": "localparam logic [11:0] CSR_MTOPI       = 12'hFB0; // MRO  MXLEN",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1272",
+        "line": 1272
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 mtopi 的 CSR 编号须与 RTL 中 CSR_MTOPI 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MIDELEG",
+      "label": "mideleg 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x303",
+        "verbatim": "0x303\nMRW\n64\nmideleg",
+        "ref": "PAGE 20 (line 601)",
+        "line": 601
+      },
+      "rtl": {
+        "value": "0x303",
+        "verbatim": "localparam logic [11:0] CSR_MIDELEG     = 12'h303; // MRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1273",
+        "line": 1273
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 mideleg 的 CSR 编号须与 RTL 中 CSR_MIDELEG 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIEN",
+      "label": "mvien 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x308",
+        "verbatim": "0x308\nMRW\n64\nmvien",
+        "ref": "PAGE 20 (line 606)",
+        "line": 606
+      },
+      "rtl": {
+        "value": "0x308",
+        "verbatim": "localparam logic [11:0] CSR_MVIEN       = 12'h308; // MRW  64 (S-mode only)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1274",
+        "line": 1274
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 mvien 的 CSR 编号须与 RTL 中 CSR_MVIEN 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIP",
+      "label": "mvip 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x309",
+        "verbatim": "0x309\nMRW\n64\nmvip",
+        "ref": "PAGE 20 (line 611)",
+        "line": 611
+      },
+      "rtl": {
+        "value": "0x309",
+        "verbatim": "localparam logic [11:0] CSR_MVIP        = 12'h309; // MRW  64 (S-mode only)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1275",
+        "line": 1275
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 mvip 的 CSR 编号须与 RTL 中 CSR_MVIP 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MIDELEGH",
+      "label": "midelegh 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x313",
+        "verbatim": "0x313\nMRW\n32\nmidelegh",
+        "ref": "PAGE 20 (line 617)",
+        "line": 617
+      },
+      "rtl": {
+        "value": "0x313",
+        "verbatim": "localparam logic [11:0] CSR_MIDELEGH    = 12'h313; // MRW  32 (RV32, S-mode only)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1276",
+        "line": 1276
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 midelegh 的 CSR 编号须与 RTL 中 CSR_MIDELEGH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MIEH",
+      "label": "mieh 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x314",
+        "verbatim": "0x314\nMRW\n32\nmieh",
+        "ref": "PAGE 20 (line 622)",
+        "line": 622
+      },
+      "rtl": {
+        "value": "0x314",
+        "verbatim": "localparam logic [11:0] CSR_MIEH        = 12'h314; // MRW  32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1277",
+        "line": 1277
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 mieh 的 CSR 编号须与 RTL 中 CSR_MIEH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIENH",
+      "label": "mvienh 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x318",
+        "verbatim": "0x318\nMRW\n32\nmvienh",
+        "ref": "PAGE 20 (line 627)",
+        "line": 627
+      },
+      "rtl": {
+        "value": "0x318",
+        "verbatim": "localparam logic [11:0] CSR_MVIENH      = 12'h318; // MRW  32 (RV32, S-mode only)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1278",
+        "line": 1278
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 mvienh 的 CSR 编号须与 RTL 中 CSR_MVIENH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIPH",
+      "label": "mviph 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x319",
+        "verbatim": "0x319\nMRW\n32\nmviph",
+        "ref": "PAGE 20 (line 632)",
+        "line": 632
+      },
+      "rtl": {
+        "value": "0x319",
+        "verbatim": "localparam logic [11:0] CSR_MVIPH       = 12'h319; // MRW  32 (RV32, S-mode only)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1279",
+        "line": 1279
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 mviph 的 CSR 编号须与 RTL 中 CSR_MVIPH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_M_MIPH",
+      "label": "miph 编号（Table 2.1）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x354",
+        "verbatim": "0x354\nMRW\n32\nmiph",
+        "ref": "PAGE 20 (line 637)",
+        "line": 637
+      },
+      "rtl": {
+        "value": "0x354",
+        "verbatim": "localparam logic [11:0] CSR_MIPH        = 12'h354; // MRW  32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1280",
+        "line": 1280
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 miph 的 CSR 编号须与 RTL 中 CSR_MIPH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_S_SISELECT",
+      "label": "siselect 编号（Table 2.2）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x150",
+        "verbatim": "0x150\nSRW\nXLEN\nsiselect",
+        "ref": "PAGE 21 (line 676)",
+        "line": 676
+      },
+      "rtl": {
+        "value": "0x150",
+        "verbatim": "localparam logic [11:0] CSR_SISELECT    = 12'h150; // SRW  XLEN",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1283",
+        "line": 1283
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 siselect 的 CSR 编号须与 RTL 中 CSR_SISELECT 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_S_SIREG",
+      "label": "sireg 编号（Table 2.2）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x151",
+        "verbatim": "0x151\nSRW\nXLEN\nsireg",
+        "ref": "PAGE 21 (line 681)",
+        "line": 681
+      },
+      "rtl": {
+        "value": "0x151",
+        "verbatim": "localparam logic [11:0] CSR_SIREG       = 12'h151; // SRW  XLEN",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1284",
+        "line": 1284
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 sireg 的 CSR 编号须与 RTL 中 CSR_SIREG 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_S_SIE",
+      "label": "sie 编号（Table 2.2）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x104",
+        "verbatim": "0x104\nSRW\n64\nsie",
+        "ref": "PAGE 21 (line 687)",
+        "line": 687
+      },
+      "rtl": {
+        "value": "0x104",
+        "verbatim": "localparam logic [11:0] CSR_SIE         = 12'h104; // SRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1285",
+        "line": 1285
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 sie 的 CSR 编号须与 RTL 中 CSR_SIE 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_S_SIP",
+      "label": "sip 编号（Table 2.2）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x144",
+        "verbatim": "0x144\nSRW\n64\nsip",
+        "ref": "PAGE 21 (line 692)",
+        "line": 692
+      },
+      "rtl": {
+        "value": "0x144",
+        "verbatim": "localparam logic [11:0] CSR_SIP         = 12'h144; // SRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1286",
+        "line": 1286
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 sip 的 CSR 编号须与 RTL 中 CSR_SIP 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_S_STOPEI",
+      "label": "stopei 编号（Table 2.2）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x15C",
+        "verbatim": "0x15C\nSRW\nSXLEN\nstopei",
+        "ref": "PAGE 21 (line 697)",
+        "line": 697
+      },
+      "rtl": {
+        "value": "0x15C",
+        "verbatim": "localparam logic [11:0] CSR_STOPEI      = 12'h15C; // SRW  SXLEN (IMSIC only)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1287",
+        "line": 1287
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 stopei 的 CSR 编号须与 RTL 中 CSR_STOPEI 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_S_STOPI",
+      "label": "stopi 编号（Table 2.2）",
+      "kind": "offset",
+      "spec": {
+        "value": "0xDB0",
+        "verbatim": "0xDB0\nSRO\nSXLEN\nstopi",
+        "ref": "PAGE 21 (line 703)",
+        "line": 703
+      },
+      "rtl": {
+        "value": "0xDB0",
+        "verbatim": "localparam logic [11:0] CSR_STOPI       = 12'hDB0; // SRO  SXLEN",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1288",
+        "line": 1288
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 stopi 的 CSR 编号须与 RTL 中 CSR_STOPI 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_S_SIEH",
+      "label": "sieh 编号（Table 2.2）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x114",
+        "verbatim": "0x114\nSRW\n32\nsieh",
+        "ref": "PAGE 21 (line 709)",
+        "line": 709
+      },
+      "rtl": {
+        "value": "0x114",
+        "verbatim": "localparam logic [11:0] CSR_SIEH        = 12'h114; // SRW  32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1289",
+        "line": 1289
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 sieh 的 CSR 编号须与 RTL 中 CSR_SIEH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_S_SIPH",
+      "label": "siph 编号（Table 2.2）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x154",
+        "verbatim": "0x154\nSRW\n32\nsiph",
+        "ref": "PAGE 21 (line 714)",
+        "line": 714
+      },
+      "rtl": {
+        "value": "0x154",
+        "verbatim": "localparam logic [11:0] CSR_SIPH        = 12'h154; // SRW  32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1290",
+        "line": 1290
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 siph 的 CSR 编号须与 RTL 中 CSR_SIPH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_HIDELEG",
+      "label": "hideleg 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x603",
+        "verbatim": "0x603\nHRW\n64\nhideleg",
+        "ref": "PAGE 23 (line 779)",
+        "line": 779
+      },
+      "rtl": {
+        "value": "0x603",
+        "verbatim": "localparam logic [11:0] CSR_HIDELEG     = 12'h603; // HRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1293",
+        "line": 1293
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 hideleg 的 CSR 编号须与 RTL 中 CSR_HIDELEG 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIEN",
+      "label": "hvien 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x608",
+        "verbatim": "0x608\nHRW\n64\nhvien",
+        "ref": "PAGE 23 (line 784)",
+        "line": 784
+      },
+      "rtl": {
+        "value": "0x608",
+        "verbatim": "localparam logic [11:0] CSR_HVIEN       = 12'h608; // HRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1294",
+        "line": 1294
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 hvien 的 CSR 编号须与 RTL 中 CSR_HVIEN 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_HVICTL",
+      "label": "hvictl 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x609",
+        "verbatim": "0x609\nHRW\nHSXLEN\nhvictl",
+        "ref": "PAGE 23 (line 789)",
+        "line": 789
+      },
+      "rtl": {
+        "value": "0x609",
+        "verbatim": "localparam logic [11:0] CSR_HVICTL      = 12'h609; // HRW  HSXLEN",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1295",
+        "line": 1295
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 hvictl 的 CSR 编号须与 RTL 中 CSR_HVICTL 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIP",
+      "label": "hvip 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x645",
+        "verbatim": "0x645\nHRW\n64\nhvip",
+        "ref": "PAGE 23 (line 794)",
+        "line": 794
+      },
+      "rtl": {
+        "value": "0x645",
+        "verbatim": "localparam logic [11:0] CSR_HVIP        = 12'h645; // HRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1296",
+        "line": 1296
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 hvip 的 CSR 编号须与 RTL 中 CSR_HVIP 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO1",
+      "label": "hviprio1 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x646",
+        "verbatim": "0x646\nHRW\n64\nhviprio1",
+        "ref": "PAGE 23 (line 799)",
+        "line": 799
+      },
+      "rtl": {
+        "value": "0x646",
+        "verbatim": "localparam logic [11:0] CSR_HVIPRIO1    = 12'h646; // HRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1297",
+        "line": 1297
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 hviprio1 的 CSR 编号须与 RTL 中 CSR_HVIPRIO1 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO2",
+      "label": "hviprio2 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x647",
+        "verbatim": "0x647\nHRW\n64\nhviprio2",
+        "ref": "PAGE 23 (line 804)",
+        "line": 804
+      },
+      "rtl": {
+        "value": "0x647",
+        "verbatim": "localparam logic [11:0] CSR_HVIPRIO2    = 12'h647; // HRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1298",
+        "line": 1298
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 hviprio2 的 CSR 编号须与 RTL 中 CSR_HVIPRIO2 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_VSISELECT",
+      "label": "vsiselect 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x250",
+        "verbatim": "0x250\nHRW\nXLEN\nvsiselect",
+        "ref": "PAGE 23 (line 810)",
+        "line": 810
+      },
+      "rtl": {
+        "value": "0x250",
+        "verbatim": "localparam logic [11:0] CSR_VSISELECT   = 12'h250; // HRW  XLEN",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1299",
+        "line": 1299
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 vsiselect 的 CSR 编号须与 RTL 中 CSR_VSISELECT 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIREG",
+      "label": "vsireg 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x251",
+        "verbatim": "0x251\nHRW\nXLEN\nvsireg",
+        "ref": "PAGE 23 (line 815)",
+        "line": 815
+      },
+      "rtl": {
+        "value": "0x251",
+        "verbatim": "localparam logic [11:0] CSR_VSIREG      = 12'h251; // HRW  XLEN",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1300",
+        "line": 1300
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 vsireg 的 CSR 编号须与 RTL 中 CSR_VSIREG 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIE",
+      "label": "vsie 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x204",
+        "verbatim": "0x204\nHRW\n64\nvsie",
+        "ref": "PAGE 23 (line 821)",
+        "line": 821
+      },
+      "rtl": {
+        "value": "0x204",
+        "verbatim": "localparam logic [11:0] CSR_VSIE        = 12'h204; // HRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1301",
+        "line": 1301
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 vsie 的 CSR 编号须与 RTL 中 CSR_VSIE 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIP",
+      "label": "vsip 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x244",
+        "verbatim": "0x244\nHRW\n64\nvsip",
+        "ref": "PAGE 23 (line 826)",
+        "line": 826
+      },
+      "rtl": {
+        "value": "0x244",
+        "verbatim": "localparam logic [11:0] CSR_VSIP        = 12'h244; // HRW  64",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1302",
+        "line": 1302
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 vsip 的 CSR 编号须与 RTL 中 CSR_VSIP 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_VSTOPEI",
+      "label": "vstopei 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x25C",
+        "verbatim": "0x25C\nHRW\nVSXLEN\nvstopei",
+        "ref": "PAGE 23 (line 831)",
+        "line": 831
+      },
+      "rtl": {
+        "value": "0x25C",
+        "verbatim": "localparam logic [11:0] CSR_VSTOPEI     = 12'h25C; // HRW  VSXLEN (IMSIC only)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1303",
+        "line": 1303
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 vstopei 的 CSR 编号须与 RTL 中 CSR_VSTOPEI 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_VSTOPI",
+      "label": "vstopi 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0xEB0",
+        "verbatim": "0xEB0\nHRO\nVSXLEN\nvstopi",
+        "ref": "PAGE 23 (line 837)",
+        "line": 837
+      },
+      "rtl": {
+        "value": "0xEB0",
+        "verbatim": "localparam logic [11:0] CSR_VSTOPI      = 12'hEB0; // HRO  VSXLEN",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1304",
+        "line": 1304
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 vstopi 的 CSR 编号须与 RTL 中 CSR_VSTOPI 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_HIDELEGH",
+      "label": "hidelegh 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x613",
+        "verbatim": "0x613\nHRW\n32\nhidelegh",
+        "ref": "PAGE 23 (line 843)",
+        "line": 843
+      },
+      "rtl": {
+        "value": "0x613",
+        "verbatim": "localparam logic [11:0] CSR_HIDELEGH    = 12'h613; // HRW  32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1305",
+        "line": 1305
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 hidelegh 的 CSR 编号须与 RTL 中 CSR_HIDELEGH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIENH",
+      "label": "hvienh 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x618",
+        "verbatim": "0x618\nHRW\n32\nhvienh",
+        "ref": "PAGE 23 (line 848)",
+        "line": 848
+      },
+      "rtl": {
+        "value": "0x618",
+        "verbatim": "localparam logic [11:0] CSR_HVIENH      = 12'h618; // HRW  32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1306",
+        "line": 1306
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 hvienh 的 CSR 编号须与 RTL 中 CSR_HVIENH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPH",
+      "label": "hviph 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x655",
+        "verbatim": "0x655\nHRW\n32\nhviph",
+        "ref": "PAGE 23 (line 853)",
+        "line": 853
+      },
+      "rtl": {
+        "value": "0x655",
+        "verbatim": "localparam logic [11:0] CSR_HVIPH       = 12'h655; // HRW  32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1307",
+        "line": 1307
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 hviph 的 CSR 编号须与 RTL 中 CSR_HVIPH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO1H",
+      "label": "hviprio1h 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x656",
+        "verbatim": "0x656\nHRW\n32\nhviprio1h",
+        "ref": "PAGE 23 (line 858)",
+        "line": 858
+      },
+      "rtl": {
+        "value": "0x656",
+        "verbatim": "localparam logic [11:0] CSR_HVIPRIO1H   = 12'h656; // HRW  32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1308",
+        "line": 1308
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 hviprio1h 的 CSR 编号须与 RTL 中 CSR_HVIPRIO1H 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO2H",
+      "label": "hviprio2h 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x657",
+        "verbatim": "0x657\nHRW\n32\nhviprio2h",
+        "ref": "PAGE 23 (line 863)",
+        "line": 863
+      },
+      "rtl": {
+        "value": "0x657",
+        "verbatim": "localparam logic [11:0] CSR_HVIPRIO2H   = 12'h657; // HRW  32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1309",
+        "line": 1309
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 hviprio2h 的 CSR 编号须与 RTL 中 CSR_HVIPRIO2H 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIEH",
+      "label": "vsieh 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x214",
+        "verbatim": "0x214\nHRW\n32\nvsieh",
+        "ref": "PAGE 23 (line 868)",
+        "line": 868
+      },
+      "rtl": {
+        "value": "0x214",
+        "verbatim": "localparam logic [11:0] CSR_VSIEH       = 12'h214; // HRW  32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1310",
+        "line": 1310
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 vsieh 的 CSR 编号须与 RTL 中 CSR_VSIEH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIPH",
+      "label": "vsiph 编号（Table 2.3）",
+      "kind": "offset",
+      "spec": {
+        "value": "0x254",
+        "verbatim": "0x254\nHRW\n32\nvsiph",
+        "ref": "PAGE 23 (line 873)",
+        "line": 873
+      },
+      "rtl": {
+        "value": "0x254",
+        "verbatim": "localparam logic [11:0] CSR_VSIPH       = 12'h254; // HRW  32 (RV32)",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1311",
+        "line": 1311
+      },
+      "spec_section": "AIA Ch.2 Tables 2.1/2.2/2.3",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 表格中 vsiph 的 CSR 编号须与 RTL 中 CSR_VSIPH 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "STATEEN_BIT_60",
+      "label": "AIA select CSR state-enable 位",
+      "kind": "offset",
+      "spec": {
+        "value": "60",
+        "verbatim": "bit 60 CSRs siselect , sireg , vsiselect , and vsireg",
+        "ref": "PAGE 25 (line 935)",
+        "line": 935
+      },
+      "rtl": {
+        "value": "60",
+        "verbatim": "localparam int unsigned STATEEN_SELECT = 60; // siselect,sireg,vsiselect,vsireg",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1333",
+        "line": 1333
+      },
+      "spec_section": "AIA 2.5",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 2.5 规定 mstateen0/hstateen0 的 bit 60 控制范围，须与 RTL 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "STATEEN_BIT_59",
+      "label": "其它 AIA state-enable 位",
+      "kind": "offset",
+      "spec": {
+        "value": "59",
+        "verbatim": "bit 59 all other state added by the AIA and not controlled by bits 60 and 58",
+        "ref": "PAGE 25 (line 936)",
+        "line": 936
+      },
+      "rtl": {
+        "value": "59",
+        "verbatim": "localparam int unsigned STATEEN_OTHER  = 59; // all other AIA state not in 60/58",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1334",
+        "line": 1334
+      },
+      "spec_section": "AIA 2.5",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 2.5 规定 mstateen0/hstateen0 的 bit 59 控制范围，须与 RTL 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    },
+    {
+      "id": "STATEEN_BIT_58",
+      "label": "IMSIC state-enable 位",
+      "kind": "offset",
+      "spec": {
+        "value": "58",
+        "verbatim": "bit 58 all IMSIC state, including CSRs stopei and vstopei",
+        "ref": "PAGE 25 (line 937)",
+        "line": 937
+      },
+      "rtl": {
+        "value": "58",
+        "verbatim": "localparam int unsigned STATEEN_IMSIC  = 58; // all IMSIC state incl. stopei/vstopei",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aia_csr_pkg.sv:1335",
+        "line": 1335
+      },
+      "spec_section": "AIA 2.5",
+      "rtl_hint": "aia_csr_pkg.sv",
+      "description": "spec 2.5 规定 mstateen0/hstateen0 的 bit 58 控制范围，须与 RTL 常量一致。",
+      "assumption_key": "",
+      "assumption_value": "",
+      "severity": "error",
+      "status": "MATCH"
+    }
+  ],
+  "checks": [
+    {
+      "id": "CSR_ADDR_M_MISELECT",
+      "label": "miselect 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MIREG",
+      "label": "mireg 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MIE",
+      "label": "mie 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MIP",
+      "label": "mip 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MTOPEI",
+      "label": "mtopei 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MTOPI",
+      "label": "mtopi 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MIDELEG",
+      "label": "mideleg 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIEN",
+      "label": "mvien 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIP",
+      "label": "mvip 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MIDELEGH",
+      "label": "midelegh 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MIEH",
+      "label": "mieh 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIENH",
+      "label": "mvienh 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MVIPH",
+      "label": "mviph 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_M_MIPH",
+      "label": "miph 编号（Table 2.1）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_S_SISELECT",
+      "label": "siselect 编号（Table 2.2）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_S_SIREG",
+      "label": "sireg 编号（Table 2.2）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_S_SIE",
+      "label": "sie 编号（Table 2.2）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_S_SIP",
+      "label": "sip 编号（Table 2.2）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_S_STOPEI",
+      "label": "stopei 编号（Table 2.2）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_S_STOPI",
+      "label": "stopi 编号（Table 2.2）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_S_SIEH",
+      "label": "sieh 编号（Table 2.2）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_S_SIPH",
+      "label": "siph 编号（Table 2.2）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_HIDELEG",
+      "label": "hideleg 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIEN",
+      "label": "hvien 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_HVICTL",
+      "label": "hvictl 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIP",
+      "label": "hvip 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO1",
+      "label": "hviprio1 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO2",
+      "label": "hviprio2 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_VSISELECT",
+      "label": "vsiselect 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIREG",
+      "label": "vsireg 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIE",
+      "label": "vsie 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIP",
+      "label": "vsip 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_VSTOPEI",
+      "label": "vstopei 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_VSTOPI",
+      "label": "vstopi 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_HIDELEGH",
+      "label": "hidelegh 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIENH",
+      "label": "hvienh 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPH",
+      "label": "hviph 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO1H",
+      "label": "hviprio1h 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_HVIPRIO2H",
+      "label": "hviprio2h 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIEH",
+      "label": "vsieh 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "CSR_ADDR_H_VSIPH",
+      "label": "vsiph 编号（Table 2.3）",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "STATEEN_BIT_60",
+      "label": "AIA select CSR state-enable 位",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "STATEEN_BIT_59",
+      "label": "其它 AIA state-enable 位",
+      "status": "MATCH",
+      "severity": "info"
+    },
+    {
+      "id": "STATEEN_BIT_58",
+      "label": "IMSIC state-enable 位",
+      "status": "MATCH",
+      "severity": "info"
+    }
+  ],
+  "differences": [
+    {
+      "id": "LOGIC_APLC_INCLRIP_RECTIFIED",
+      "label": "读 in_clrip[k] 应返回对应源的 rectified input（经源模式极性修正后的输入）",
+      "status": "VALUE_DIFF",
+      "severity": "error",
+      "detail": "读 in_clrip[k] 应返回对应源的 rectified input（经源模式极性修正后的输入）：spec(PAGE 53 (line 2036)) 要求「returns the rectified input values (Section 4.5.2 )」；RTL(FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430) 实现「sram_rdata_o <= raw_input_i[reg_idx]」；spec 4.5.7 明确 in_clrip 读返回 rectified input（第4.5.2节定义的极性修正值），且非实现源位为 0；RTL 却直接返回 aplic_intp 打包的 raw_input_i（未经 sourcecfg 极性修正的原始输入线 aplic_intp_src_i），与 spec 要求冲突，属 RTL 潜在 bug。",
+      "classification": "spec_requirement",
+      "classification_label": "规格要求",
+      "assumption_key": "",
+      "assumption_value": "",
+      "assumption_covered": false,
+      "spec": {
+        "value": "returns the rectified input values (Section 4.5.2 )",
+        "verbatim": "clrip[ 0 ] { in clrip[ 31 ] ) Reading register in clrip[ k ] returns the rectified input values (Section 4.5.2 ) for interrupt sources k \u0002 32 through k \u0002 32 + 31, while writing in",
+        "ref": "PAGE 53 (line 2036)",
+        "line": 2036
+      },
+      "rtl": {
+        "value": "sram_rdata_o <= raw_input_i[reg_idx]",
+        "verbatim": "if (reg_idx < INTP_REG) begin sram_rdata_o <= raw_input_i[reg_idx]; end else begin sram_rdata_o <= '0;",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430",
+        "line": 2500
+      },
+      "spec_section": "AIA 4.5.7",
+      "spec_ref": "PAGE 53 (line 2036)",
+      "rtl_ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430",
+      "potential_bug": true
+    }
+  ],
+  "three_way": {
+    "spec_requirement": [
+      {
+        "id": "LOGIC_APLC_INCLRIP_RECTIFIED",
+        "label": "读 in_clrip[k] 应返回对应源的 rectified input（经源模式极性修正后的输入）",
+        "status": "VALUE_DIFF",
+        "severity": "error",
+        "detail": "读 in_clrip[k] 应返回对应源的 rectified input（经源模式极性修正后的输入）：spec(PAGE 53 (line 2036)) 要求「returns the rectified input values (Section 4.5.2 )」；RTL(FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430) 实现「sram_rdata_o <= raw_input_i[reg_idx]」；spec 4.5.7 明确 in_clrip 读返回 rectified input（第4.5.2节定义的极性修正值），且非实现源位为 0；RTL 却直接返回 aplic_intp 打包的 raw_input_i（未经 sourcecfg 极性修正的原始输入线 aplic_intp_src_i），与 spec 要求冲突，属 RTL 潜在 bug。",
+        "classification": "spec_requirement",
+        "classification_label": "规格要求",
+        "assumption_key": "",
+        "assumption_value": "",
+        "assumption_covered": false,
+        "spec": {
+          "value": "returns the rectified input values (Section 4.5.2 )",
+          "verbatim": "clrip[ 0 ] { in clrip[ 31 ] ) Reading register in clrip[ k ] returns the rectified input values (Section 4.5.2 ) for interrupt sources k \u0002 32 through k \u0002 32 + 31, while writing in",
+          "ref": "PAGE 53 (line 2036)",
+          "line": 2036
+        },
+        "rtl": {
+          "value": "sram_rdata_o <= raw_input_i[reg_idx]",
+          "verbatim": "if (reg_idx < INTP_REG) begin sram_rdata_o <= raw_input_i[reg_idx]; end else begin sram_rdata_o <= '0;",
+          "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430",
+          "line": 2500
+        },
+        "spec_section": "AIA 4.5.7",
+        "spec_ref": "PAGE 53 (line 2036)",
+        "rtl_ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430",
+        "potential_bug": true
+      }
+    ],
+    "implementation_choice": [],
+    "unconfirmed_inference": []
+  },
+  "classification_labels": {
+    "spec_requirement": "规格要求",
+    "implementation_choice": "实现选择",
+    "unconfirmed_inference": "尚未确认的推断"
+  },
+  "generated_by": "deterministic_modeler",
+  "model_sha256": "3b8778fa48f25648091f641100c0ccb45c22dcfb3c671dae5195babece0d4c52",
+  "potential_bugs": [
+    {
+      "id": "LOGIC_APLC_INCLRIP_RECTIFIED",
+      "label": "读 in_clrip[k] 应返回对应源的 rectified input（经源模式极性修正后的输入）",
+      "status": "VALUE_DIFF",
+      "severity": "error",
+      "detail": "读 in_clrip[k] 应返回对应源的 rectified input（经源模式极性修正后的输入）：spec(PAGE 53 (line 2036)) 要求「returns the rectified input values (Section 4.5.2 )」；RTL(FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430) 实现「sram_rdata_o <= raw_input_i[reg_idx]」；spec 4.5.7 明确 in_clrip 读返回 rectified input（第4.5.2节定义的极性修正值），且非实现源位为 0；RTL 却直接返回 aplic_intp 打包的 raw_input_i（未经 sourcecfg 极性修正的原始输入线 aplic_intp_src_i），与 spec 要求冲突，属 RTL 潜在 bug。",
+      "classification_label": "规格要求",
+      "spec_ref": "PAGE 53 (line 2036)",
+      "rtl_ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430",
+      "spec": {
+        "value": "returns the rectified input values (Section 4.5.2 )",
+        "verbatim": "clrip[ 0 ] { in clrip[ 31 ] ) Reading register in clrip[ k ] returns the rectified input values (Section 4.5.2 ) for interrupt sources k \u0002 32 through k \u0002 32 + 31, while writing in",
+        "ref": "PAGE 53 (line 2036)",
+        "line": 2036
+      },
+      "rtl": {
+        "value": "sram_rdata_o <= raw_input_i[reg_idx]",
+        "verbatim": "if (reg_idx < INTP_REG) begin sram_rdata_o <= raw_input_i[reg_idx]; end else begin sram_rdata_o <= '0;",
+        "ref": "FILE D:/rigoron/Agent_projects/spec_vs_DSH_rtl_diff_by_workbuddy/rtl/aplic/aplic_regctl.sv:430",
+        "line": 2500
+      }
+    }
+  ]
+}

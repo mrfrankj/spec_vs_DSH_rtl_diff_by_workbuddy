@@ -1,0 +1,22 @@
+# Implementation choices the RISC-V AIA spec (spec/riscv-interrupts.pdf) leaves open.
+# The flow reads this file, applies it to the register facts extracted from the PDF, and writes the
+# result to docs/ASSUMPTIONS.md so every assumption the tests rely on is visible. Format: KEY = value.
+
+BUS                      = APB3                # register bus; the AIA spec does not define the bus (AMBA APB3, no pstrb/pprot)
+MSI_PORT                 = AXI4 write channel  # how outgoing MSIs leave the block (32-bit data, 64-bit address)
+SOURCES                  = 1023                # interrupt sources 1..N (AIA 4.1: N <= 1023; source 0 does not exist)
+M_DOMAIN_BASE            = 0x00000000          # machine-level root domain control region
+S_DOMAINS                = 2                   # supervisor-level child domains of the root domain
+S_DOMAIN_BASE            = 0x01000000          # control region of S domain 0; domain k at S_DOMAIN_BASE + k*S_DOMAIN_STRIDE
+S_DOMAIN_STRIDE          = 0x4000
+S_DOMAIN_CHILDREN        = 0                   # S domains have no children: sourcecfg.D is read-only 0 there
+DELIVERY_MODE            = msi                 # domaincfg.DM read-only 1 in every domain (AIA 4.5.1 WARL); no IDC structures
+ENDIANNESS               = little              # domaincfg.BE read-only 0; setipnum_be not implemented (AIA 4.5.1, 4.5.14)
+HART_INDEX_BITS          = 14                  # implemented bits of Hart Index in target/genmsi (AIA 4.5.15/4.5.16 WLRL)
+GUEST_INDEX_BITS         = 6                   # S-domain target Guest Index width (hypervisor extension, GEILEN <= 63)
+EIID_BITS                = 11                  # implemented EIID bits (AIA 4.5.16: ceil(log2 N) <= k <= 11)
+HHXS                     = 0                   # read-only constants of mmsiaddrcfgh (AIA 4.5.3 WARL, fixed by the implementation)
+HHXW                     = 0
+LHXS                     = 7
+LHXW                     = 15
+MSIADDRCFG_LOCK_AT_RESET = 0                   # mmsiaddrcfgh.L after reset; PPN fields reset to 0 and are writable until L=1

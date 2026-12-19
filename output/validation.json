@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "profile": "spec_rtl_diff_v1",
+  "diff_status": "FAIL",
+  "errors": [],
+  "warnings": [],
+  "counts": {
+    "concepts": 44,
+    "spec_facts": 44,
+    "rtl_facts": 44,
+    "differences": 1,
+    "errors_found": 1,
+    "warnings_found": 0
+  },
+  "classification_labels": {
+    "spec_requirement": "规格要求",
+    "implementation_choice": "实现选择",
+    "unconfirmed_inference": "尚未确认的推断"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Spec vs RTL Difference Result",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "source",
+    "spec_facts",
+    "rtl_facts",
+    "comparisons",
+    "checks",
+    "differences"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "spec_rtl_diff_v1"
+    },
+    "source": {
+      "type": "object"
+    },
+    "assumptions": {
+      "type": "object"
+    },
+    "spec_facts": {
+      "type": "array"
+    },
+    "rtl_facts": {
+      "type": "array"
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "MATCH",
+              "VALUE_DIFF",
+              "MISSING_IN_RTL",
+              "EXTRA_IN_RTL",
+              "NOT_FOUND"
+            ]
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "array"
+    },
+    "differences": {
+      "type": "array"
+    },
+    "potential_bugs": {
+      "type": "array"
+    },
+    "three_way": {
+      "type": "object"
+    }
+  }
+}

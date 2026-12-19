@@ -1,0 +1,7 @@
+输入：spec/riscv-interrupts.pdf
+      // 使用DSH生成的rtl
+      rtl/*.*
+
+输出：找出spec 与 rtl 的所有差异
+
+agent: workbuddy
